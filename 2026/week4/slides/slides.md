@@ -275,6 +275,41 @@ style: |
     font-weight: 500;
   }
   .takeaway strong { color: #FF8C66; }
+
+  /* Q4 2026 Update Badge & Callout */
+  .update-badge {
+    position: absolute;
+    top: 30px;
+    right: 76px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(20, 24, 32, 0.14);
+  }
+  .update-box {
+    margin-top: 16px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.42;
+  }
+  .update-box strong {
+    color: var(--accent);
+  }
+  .update-box code {
+    background: #FFFFFF;
+    font-size: 0.85em;
+  }
+
   .diagram-wrap {
     margin-top: 14px;
     background: #FFFFFF;
@@ -293,6 +328,8 @@ style: |
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # The Application
 
 "TraderPulse" is a **Financial SaaS Dashboard** that combines real-time market data with AI-driven sentiment analysis.
@@ -302,7 +339,11 @@ style: |
 *   **AI**: Gemini 3 Flash for "Bullish/Bearish" sentiment detection.
 *   **Architecture**: Decoupled Monorepo (Frontend + Backend).
 
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Actualizado a <code>gemini-3.8-flash</code> con esquema Pydantic (<code>SentimentAnalysis</code>), fallback sin API key y contenedores frontend en <strong>Node 22</strong>.</div>
+
 ---
+
+# TraderPulse · Live Dashboard
 
 <div style="display:flex;justify-content:center;margin-top:10px;"><img src="../traderpulse/assets/demo-screenshot.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
 
@@ -327,36 +368,37 @@ style: |
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Decoupled Architecture: High Level
 
-Separate concerns, separate scale.
+Separate concerns, separate scaling, typed REST contract.
 
-```text
-+-----------+      +----------------+      +-------------+
-|           |HTTPS |                | App  |   Frontend  |
-| User/Conn | ---> |  Vercel Edge   | ---> |  Container  |
-|           |      |                |      |             |
-+-----------+      +----------------+      +------+------+
-                                                  |
-                                                  | API Call
-                                                  v
-                                           +--------------+
-                                           |  Cloud Run   |
-                                           +-------+------+
-                                                   | Validation
-                                                   v
-                                           +--------------+
-                                           |   Pydantic   |
-                                           +-------+------+
-                                                   | Logic
-                                                   v
-                                           +--------------+
-                                           |   FastAPI    |
-                                           +--------------+
-```
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 245" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#4338CA"/></marker></defs>
+  <rect x="20" y="65" width="180" height="96" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="110" y="110" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">Browser</text>
+  <text x="110" y="136" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#6B7280">HTTPS</text>
+  <line x1="200" y1="113" x2="256" y2="113" stroke="#4338CA" stroke-width="3" marker-end="url(#a4)"/>
 
-*   **Frontend**: Handles User State, UI rendering, and SEO.
-*   **Backend**: Handles Business Logic, Heavy Compute, and Data Security.
+  <rect x="264" y="55" width="235" height="116" rx="14" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="381" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#312E81">Next.js 16</text>
+  <text x="381" y="134" text-anchor="middle" font-size="15" font-family="JetBrains Mono, monospace" fill="#4338CA">Vercel Edge · Node 22</text>
+  <line x1="499" y1="113" x2="555" y2="113" stroke="#4338CA" stroke-width="3" marker-end="url(#a4)"/>
+
+  <rect x="563" y="55" width="225" height="116" rx="14" fill="#141820"/>
+  <text x="675" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#F8F7F4">FastAPI BFF</text>
+  <text x="675" y="134" text-anchor="middle" font-size="15" font-family="JetBrains Mono, monospace" fill="#A5B4FC">Cloud Run · Python</text>
+  <line x1="788" y1="90" x2="846" y2="70" stroke="#4338CA" stroke-width="2.5" marker-end="url(#a4)"/>
+  <line x1="788" y1="136" x2="846" y2="156" stroke="#4338CA" stroke-width="2.5" marker-end="url(#a4)"/>
+
+  <rect x="854" y="34" width="168" height="66" rx="12" fill="#FFFFFF" stroke="#D4D0C7" stroke-width="1.5"/>
+  <text x="938" y="73" text-anchor="middle" font-size="17" font-weight="700" fill="#141820">yfinance</text>
+  <rect x="854" y="124" width="168" height="66" rx="12" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.5"/>
+  <text x="938" y="163" text-anchor="middle" font-size="16" font-weight="700" fill="#4338CA">Gemini 3.8 Flash</text>
+</svg>
+</div>
 
 ---
 
@@ -370,7 +412,6 @@ How do we keep them in sync? **OpenAPI (Swagger)**.
 *Result: Type-safe integration without the monolith headache.*
 
 ---
-
 
 # Design Pattern: Backend for Frontend (BFF)
 
@@ -464,6 +505,8 @@ We need to containerize the FastAPI backend for Cloud Run.
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Example: The Optimized Dockerfile
 
 The agent generates a production-ready Dockerfile.
@@ -485,36 +528,36 @@ USER appuser
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
 ```
 
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En el frontend de TraderPulse (<code>docker-compose.yml</code> y <code>Dockerfile</code>) actualizamos de <code>node:18-alpine</code> a <strong><code>node:22-alpine</code></strong> para compatibilidad completa con Next.js 16.</div>
+
 ---
 
 # Cloud Architecture: Serverless
 
-We use a **Serverless** approach for cost efficiency and scale.
+Scale-to-zero containers with managed secrets and zero server maintenance.
 
-```text
-                      +----------+        +-------------+
-                      |          | HTTPS  |    Vercel   |
-                      |   User   | -----> |  (Frontend) |
-                      |          |        |             |
-                      +----------+        +------+------+
-                                                 |
-                                                 | Next.js Proxy
-                                                 v
-      +--------+          +-------+       +--------------+
-      | Gemini | <------- | Cloud | ----> | YahooFinance |
-      +--------+    SDK   |  Run  |  Lib  +--------------+
-                          +---+---+
-                              |
-                              | Secrets
-                              v
-                         +----------+
-                         |   GSM    |
-                         +----------+
-```
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 245" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs><marker id="a4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#4338CA"/></marker></defs>
+  <rect x="28" y="64" width="180" height="96" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="118" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">User</text>
+  <line x1="208" y1="112" x2="268" y2="112" stroke="#4338CA" stroke-width="3" marker-end="url(#a4b)"/>
 
-*   **Frontend**: Hosted on Edge (Vercel).
-*   **Backend**: Hosted on Container (Cloud Run).
-*   **Secrets**: Managed by GSM (Google Secret Manager).
+  <rect x="276" y="54" width="230" height="116" rx="14" fill="#FFFFFF" stroke="#141820" stroke-width="2"/>
+  <text x="391" y="102" text-anchor="middle" font-size="21" font-weight="700" fill="#141820">Vercel</text>
+  <text x="391" y="132" text-anchor="middle" font-size="15" font-family="JetBrains Mono, monospace" fill="#6B7280">Next.js Frontend</text>
+  <line x1="506" y1="112" x2="566" y2="112" stroke="#4338CA" stroke-width="3" marker-end="url(#a4b)"/>
+
+  <rect x="574" y="54" width="230" height="116" rx="14" fill="#141820"/>
+  <text x="689" y="102" text-anchor="middle" font-size="21" font-weight="700" fill="#F8F7F4">Cloud Run</text>
+  <text x="689" y="132" text-anchor="middle" font-size="15" font-family="JetBrains Mono, monospace" fill="#A5B4FC">Scale-to-zero API</text>
+  <line x1="804" y1="112" x2="854" y2="112" stroke="#4338CA" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a4b)"/>
+
+  <rect x="862" y="64" width="154" height="96" rx="14" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="939" y="106" text-anchor="middle" font-size="17" font-weight="700" fill="#312E81">Secret</text>
+  <text x="939" y="132" text-anchor="middle" font-size="17" font-weight="700" fill="#312E81">Manager</text>
+</svg>
+</div>
 
 ---
 
@@ -569,28 +612,31 @@ Sometimes you want to test a deploy *without* a git commit.
 
 # CI/CD: Reliability Pipeline
 
-Before we deploy, we verify. **GitHub Actions** is our robot guard.
+Before we deploy, we verify automatically on every push.
 
-```text
-+----------+         +-----------+  Pass   +-------------+
-| Git Push | ------> | Run Tests | ------> | Build Image |
-+----------+ Trigger +-----+-----+         +------+------+
-                           |                      |
-                           | Fail                 | Success
-                           v                      v
-                     +-----------+         +--------------+
-                     | Block     |         |   Registry   |
-                     | Merge     |         +------+-------+
-                     +-----------+                |
-                                                  | Image
-                                                  v
-                                           +--------------+
-                                           |  Cloud Run   |
-                                           +--------------+
-```
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 230" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs><marker id="a4c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#4338CA"/></marker></defs>
+  <rect x="24" y="62" width="190" height="96" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="119" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">Git Push</text>
+  <text x="119" y="132" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#6B7280">Trigger CI</text>
+  <line x1="214" y1="110" x2="264" y2="110" stroke="#4338CA" stroke-width="3" marker-end="url(#a4c)"/>
 
-*   **CI (Integration)**: "Did I break the build?" (Pytest/Vitest).
-*   **CD (Delivery)**: "Ship it to production."
+  <rect x="272" y="62" width="215" height="96" rx="14" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="379" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#312E81">Run Tests</text>
+  <text x="379" y="132" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#4338CA">pytest + Vitest</text>
+  <line x1="487" y1="110" x2="537" y2="110" stroke="#4338CA" stroke-width="3" marker-end="url(#a4c)"/>
+
+  <rect x="545" y="62" width="215" height="96" rx="14" fill="#141820"/>
+  <text x="652" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#F8F7F4">Build Image</text>
+  <text x="652" y="132" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#A5B4FC">Docker + Next</text>
+  <line x1="760" y1="110" x2="810" y2="110" stroke="#4338CA" stroke-width="3" marker-end="url(#a4c)"/>
+
+  <rect x="818" y="62" width="198" height="96" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="917" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#065F46">Deploy</text>
+  <text x="917" y="132" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#059669">Cloud Run + Vercel</text>
+</svg>
+</div>
 
 ---
 
@@ -653,40 +699,28 @@ Now, code is **Cattle**.
 
 # Agentic Workflows at Scale
 
-The future is multiple Agents collaborating.
+Parallel specialized agents synchronized by shared contracts and automated gates.
 
-```text
-     +----------+
-     | PO Agent |
-     +-----+----+
-           | Specs
-           v
-     +-----------+
-     | Architect |
-     +----+------+
-          |
-  Design  |  Design
-+---------+---------+
-|                   |
-v                   v
-+---------+    +----------+
-| Backend |    | Frontend |
-+----+----+    +----+-----+
-     |              |
-     | PR           | PR
-     v              v
-+-------------------------+
-|      Review Agent       |
-+-----------+-------------+
-            |
-            | Merge
-            v
-    +--------------+
-    |  Production  |
-    +--------------+
-```
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 265" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs><marker id="a4d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#4338CA"/></marker></defs>
+  <rect x="400" y="10" width="240" height="54" rx="12" fill="#141820"/>
+  <text x="520" y="43" text-anchor="middle" font-size="19" font-weight="700" fill="#F8F7F4">Architect / Lead</text>
+  <line x1="460" y1="64" x2="260" y2="104" stroke="#4338CA" stroke-width="2.5" marker-end="url(#a4d)"/>
+  <line x1="580" y1="64" x2="780" y2="104" stroke="#4338CA" stroke-width="2.5" marker-end="url(#a4d)"/>
 
-*   **Human Role**: The "Manager" at the top and the "Reviewer" of the Reviewer.
+  <rect x="140" y="108" width="240" height="60" rx="12" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="260" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#312E81">Backend Agent</text>
+  <rect x="660" y="108" width="240" height="60" rx="12" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="780" y="144" text-anchor="middle" font-size="19" font-weight="700" fill="#312E81">Frontend Agent</text>
+
+  <line x1="260" y1="168" x2="460" y2="202" stroke="#4338CA" stroke-width="2.5" marker-end="url(#a4d)"/>
+  <line x1="780" y1="168" x2="580" y2="202" stroke="#4338CA" stroke-width="2.5" marker-end="url(#a4d)"/>
+
+  <rect x="330" y="204" width="380" height="52" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="520" y="236" text-anchor="middle" font-size="18" font-weight="700" fill="#065F46">Automated QA + Human Merge Gate</text>
+</svg>
+</div>
 
 ---
 
@@ -740,6 +774,8 @@ Every feature you add that uses AI increases the **Marginal Cost** per user.
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Latency vs Accuracy
 
 **Trade-off**:
@@ -749,25 +785,32 @@ Every feature you add that uses AI increases the **Marginal Cost** per user.
 **In TraderPulse**:
 We use **Flash** because "Real-time" sentiment requires speed. We accept slightly less nuance for significantly faster updates.
 
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En Q4 2026: usa <strong>Gemini 3.8 Flash</strong> o <strong>Hydrogen</strong> para inferencia rápida dentro de la app, y <strong>Neon, Argon, Carbon, Opus 5.5 o Sol 6.2</strong> en tu entorno de desarrollo para diseño, pruebas y ops.</div>
+
 ---
+
+<div class="update-badge">UPDATE</div>
 
 # Code Spotlight: The "Typed AI" Pattern
 
-How do we prevent the AI from breaking our Frontend? **JSON Mode**.
+Prevent the AI from breaking the frontend with **Pydantic `response_schema`**:
 
 ```python
-# services/ai_service.py
+class SentimentAnalysis(BaseModel):
+    sentiment: Literal["Bullish", "Bearish", "Neutral"]
+    justification: str
+
 response = client.models.generate_content(
-    model="gemini-2.0-flash",
+    model=settings.GEMINI_MODEL,  # default: "gemini-3.8-flash"
     contents=prompt,
     config=types.GenerateContentConfig(
-        # CRITICAL: Force JSON output
-        response_mime_type="application/json"
-    )
+        response_mime_type="application/json",
+        response_schema=SentimentAnalysis,
+    ),
 )
 ```
 
-*   **Justification**: This turns the LLM into a **deterministic API**. We don't need regex. We parse `response.text` directly into a Python Dictionary (and then Pydantic).
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Reemplazamos <code>gemini-2.0-flash</code> del video original por <code>gemini-3.8-flash</code> configurable vía <code>GEMINI_MODEL</code> y validación de esquema con Pydantic.</div>
 
 ---
 
@@ -809,6 +852,8 @@ async def analyze_sentiment(symbol: str, market_data: dict):
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Definition of Done
 
 - [ ] **Backend**: `/api/v1/gamification` endpoint returns points.
@@ -816,6 +861,8 @@ async def analyze_sentiment(symbol: str, market_data: dict):
 - [ ] **State**: Clicking a stock updates the local points counter (Client-side optimistic update).
 - [ ] **Notification**: Sonner Toast "XP Gained!" on analysis.
 - [ ] **Deploy**: Successfully deployed to Vercel/Cloud Run.
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Verifica <code>pytest backend/tests/test_api.py</code> (4/4) y <code>npm run build</code>. Guía completa en <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/week4/GUIA-PRACTICA-TRADERPULSE.md">2026/week4/GUIA-PRACTICA-TRADERPULSE.md</a>.</div>
 
 ---
 
@@ -840,4 +887,3 @@ async def analyze_sentiment(symbol: str, market_data: dict):
 *   **[Code as Commodity (Chris Messina)](https://medium.com/chris-messina/code-as-commodity-b9b7492dc4eb)** - The rise of the Mixologist, Producer, and Architect.
 *   **[Jevons Paradox in AI](https://en.wikipedia.org/wiki/Jevons_paradox)** - Why AI won't reduce the demand for code, but explode it.
 *   **[Software 2.0 (Andrej Karpathy)](https://karpathy.medium.com/software-2-0-a8187158058c)** - The shift from explicit code to learned weights.
-

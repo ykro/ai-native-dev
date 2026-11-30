@@ -275,6 +275,41 @@ style: |
     font-weight: 500;
   }
   .takeaway strong { color: #FF8C66; }
+
+  /* Q4 2026 Update Badge & Callout */
+  .update-badge {
+    position: absolute;
+    top: 30px;
+    right: 76px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(20, 24, 32, 0.14);
+  }
+  .update-box {
+    margin-top: 16px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.42;
+  }
+  .update-box strong {
+    color: var(--accent);
+  }
+  .update-box code {
+    background: #FFFFFF;
+    font-size: 0.85em;
+  }
+
   .diagram-wrap {
     margin-top: 14px;
     background: #FFFFFF;
@@ -300,6 +335,8 @@ style: |
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # The Application
 
 "Rent My Gear" is a Next.js 16+ application for renting photography, camping, and water sports equipment.
@@ -307,6 +344,8 @@ style: |
 *   **Stack**: Next.js (App Router), Tailwind CSS, Shadcn UI.
 *   **AI Integration**: "Nano Banana" (Gemini) for on-demand image generation.
 *   **Problem**: It works... mostly. But it has hidden bugs, missing tests, and zero documentation.
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> El servicio de imágenes fue migrado a <code>@google/genai</code> con <code>gemini-nano-banana-2.1</code> (vía <code>GEMINI_IMAGE_MODEL</code>) y el proyecto incluye <strong>61 tests en verde</strong> con Vitest.</div>
 
 ---
 
@@ -523,17 +562,31 @@ Reverse the workflow. Write the *Requirement* as a *Test* before you write the *
 
 # AI-Driven TDD Strategy
 
-We treat Testing as the mirror of Implementation.
+We treat tests as the executable specification (the judge) before writing implementation code.
 
-```text
-Requirements --- Acceptance Tests
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 250" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#0F766E"/></marker></defs>
+  <rect x="20" y="65" width="210" height="100" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="125" y="110" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">1. Spec / Rules</text>
+  <text x="125" y="138" text-anchor="middle" font-size="15" font-family="JetBrains Mono, monospace" fill="#6B7280">Human defines</text>
+  <line x1="230" y1="115" x2="278" y2="115" stroke="#0F766E" stroke-width="3" marker-end="url(#a3)"/>
 
-Design       --- System Tests
+  <rect x="286" y="65" width="215" height="100" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="393" y="110" text-anchor="middle" font-size="20" font-weight="700" fill="#991B1B">2. RED · Tests</text>
+  <text x="393" y="138" text-anchor="middle" font-size="15" font-family="JetBrains Mono, monospace" fill="#B91C1C">Vitest fails first</text>
+  <line x1="501" y1="115" x2="549" y2="115" stroke="#0F766E" stroke-width="3" marker-end="url(#a3)"/>
 
-Implementation - Unit Tests
-```
+  <rect x="557" y="65" width="215" height="100" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="664" y="110" text-anchor="middle" font-size="20" font-weight="700" fill="#115E59">3. GREEN · Code</text>
+  <text x="664" y="138" text-anchor="middle" font-size="15" font-family="JetBrains Mono, monospace" fill="#0F766E">Agent implements</text>
+  <line x1="772" y1="115" x2="820" y2="115" stroke="#0F766E" stroke-width="3" marker-end="url(#a3)"/>
 
-With AI, we generate the **Right Side** (Tests) often *before* or *immediately after* the **Left Side** (Code).
+  <rect x="828" y="65" width="192" height="100" rx="14" fill="#141820"/>
+  <text x="924" y="110" text-anchor="middle" font-size="20" font-weight="700" fill="#F8F7F4">4. Refactor</text>
+  <text x="924" y="138" text-anchor="middle" font-size="15" font-family="JetBrains Mono, monospace" fill="#5EEAD4">100% pass gate</text>
+</svg>
+</div>
 
 ---
 
@@ -589,69 +642,63 @@ We ask the Agent to read our code and explain it back to us visually.
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Diagram: Image Resolution Flow
 
-The AI visualizes the logic we built in Week 2.
+On-demand image generation with Cloud Storage caching.
 
-```text
-Client        imageService       Nano Banana         GCS
-  |                 |                 |               |
-  | Request Image   |                 |               |
-  |---------------->|                 |               |
-  |                 |                 |               |
-  |          (Alt: Image Exists)      |               |
-  |                 |                 |               |
-  |   Return URL    |                 |               |
-  |<----------------|                 |               |
-  |                 |                 |               |
-  |          (Alt: Image Missing)     |               |
-  |                 |                 |               |
-  |                 | Generate(prompt)|               |
-  |                 |---------------->|               |
-  |                 |      Base64     |               |
-  |                 |<----------------|               |
-  |                 |                 |               |
-  |                 |     Upload      |               |
-  |                 |-------------------------------->|
-  |                 |                 |  Public URL   |
-  |                 |<--------------------------------|
-  |                 |                 |               |
-  | Return New URL  |                 |               |
-  |<----------------|                 |               |
-  |                 |                 |               |
-```
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 250" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs><marker id="a3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#0F766E"/></marker></defs>
+  <rect x="20" y="65" width="185" height="100" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="112" y="110" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">Client UI</text>
+  <text x="112" y="136" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#6B7280">GearImage</text>
+  <line x1="205" y1="115" x2="255" y2="115" stroke="#0F766E" stroke-width="3" marker-end="url(#a3b)"/>
+
+  <rect x="263" y="65" width="220" height="100" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <text x="373" y="110" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">imageService.ts</text>
+  <text x="373" y="136" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#0F766E">Check inventory URL</text>
+  <line x1="483" y1="115" x2="533" y2="115" stroke="#0F766E" stroke-width="3" marker-end="url(#a3b)"/>
+
+  <rect x="541" y="58" width="245" height="114" rx="14" fill="#141820"/>
+  <text x="663" y="106" text-anchor="middle" font-size="19" font-weight="700" fill="#F8F7F4">Nano Banana 2.1</text>
+  <text x="663" y="136" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#5EEAD4">@google/genai</text>
+  <line x1="786" y1="115" x2="836" y2="115" stroke="#0F766E" stroke-width="3" marker-end="url(#a3b)"/>
+
+  <rect x="844" y="65" width="176" height="100" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="932" y="110" text-anchor="middle" font-size="20" font-weight="700" fill="#115E59">GCS Cache</text>
+  <text x="932" y="136" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#0F766E">Persist URL</text>
+</svg>
+</div>
 
 ---
 
-# Diagram: Class Hierarchy
+# Diagram: Service Layer Architecture
 
-Visualizing the service layer to ensure separation of concerns.
+Clean separation of concerns across inventory, AI generation, and storage.
 
-```text
-+----------------------+
-|      GearItem        |
-+----------------------+
-| +string id           |
-| +string name         |
-| +CategoryId category |
-+----------------------+
-          ^
-          |
-+---------------------------+
-|      inventoryService     |
-+---------------------------+
-| +getGearById(id)          |
-| +updateGearImage(id, url) |
-+---------------------------+
-          ^
-          |
-+--------------------------------+
-|          imageService          |
-+--------------------------------+
-| +getOrGenerateImage(id)        |
-| -generateWithNanoBanana(item)  |
-+--------------------------------+
-```
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 250" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <rect x="30" y="36" width="300" height="178" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <text x="180" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#0F766E">inventoryService</text>
+  <text x="54" y="112" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ getGearById(id)</text>
+  <text x="54" y="142" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ listByCategory(cat)</text>
+  <text x="54" y="172" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ updateGearImage()</text>
+
+  <rect x="370" y="36" width="300" height="178" rx="14" fill="#141820"/>
+  <text x="520" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#5EEAD4">imageService</text>
+  <text x="394" y="112" font-size="16" font-family="JetBrains Mono, monospace" fill="#E5E7EB">+ resolveImageUrl()</text>
+  <text x="394" y="142" font-size="16" font-family="JetBrains Mono, monospace" fill="#E5E7EB">+ getOrGenerateImage()</text>
+  <text x="394" y="172" font-size="16" font-family="JetBrains Mono, monospace" fill="#E5E7EB">+ isImageUrlValid()</text>
+
+  <rect x="710" y="36" width="300" height="178" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="860" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">storageService</text>
+  <text x="734" y="112" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ uploadImageBase64()</text>
+  <text x="734" y="142" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ getPublicUrl(key)</text>
+  <text x="734" y="172" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ validateEnv(Zod)</text>
+</svg>
+</div>
 
 ---
 
@@ -681,6 +728,8 @@ Documentation is the Long-Term Memory of your Team.
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # The "Nano Banana" Trap (Hallucinations)
 
 We asked the Agent to install **"Nano Banana Pro Local SDK"**.
@@ -688,6 +737,8 @@ We asked the Agent to install **"Nano Banana Pro Local SDK"**.
 *   **The Reality**: It doesn't exist. "Nano Banana" is a made-up name.
 *   **The Risk**: The Agent might give you `npm install nano-banana-sdk`.
 *   **The Lesson**: Agents hallucinate to satisfy requirements.
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> La lección sobre alucinación de paquetes falsos (<code>Nano Banana Pro Local SDK</code>) sigue vigente. Hoy la generación de imágenes real en Rent-My-Gear corre sobre el SDK oficial <code>@google/genai</code> con el modelo <code>gemini-nano-banana-2.1</code>.</div>
 
 ---
 
@@ -723,39 +774,34 @@ export function generate() {
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Real Architecture: Image Strategy
 
-A valid Hybrid Strategy using Server Actions and Cloud Storage.
+Hybrid strategy combining Server API routes, `@google/genai`, and Cloud Storage.
 
-```text
-     View Item      Check Cache
-User ---------> App ----------> [(Inventory)]
-                                     |
-                        +------------+-----------+
-                        | Found                  | Missing
-                        v                        v
-                  +------------+          [Trigger Gen]
-                  | Return URL |                 |
-                  +------------+                 | Prompt
-                                                 v
-                                       +-------------------+
-                                       |    AI PIPELINE    |
-                                       |                   |
-                                       |      [Gemini]     |
-                                       |         | Image   |
-                                       |         v         |
-                                       |      [Buffer]     |
-                                       |         | Stream  |
-                                       |         v         |
-                                       |  [Cloud Storage]  |
-                                       +---------+---------+
-                                                 |
-                                    Public Link  |
-                                  +--------------+
-                                  |              |
-                                  v              v
-                           [(Inventory)]   [Return URL]
-```
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 230" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs><marker id="a3c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#0F766E"/></marker></defs>
+  <rect x="24" y="60" width="190" height="94" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="119" y="114" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">View Item</text>
+  <line x1="214" y1="107" x2="264" y2="107" stroke="#0F766E" stroke-width="3" marker-end="url(#a3c)"/>
+
+  <rect x="272" y="60" width="215" height="94" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <text x="379" y="102" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">Check Cache</text>
+  <text x="379" y="128" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#0F766E">Hit → Serve CDN</text>
+  <line x1="487" y1="107" x2="537" y2="107" stroke="#0F766E" stroke-width="3" marker-end="url(#a3c)"/>
+
+  <rect x="545" y="54" width="235" height="106" rx="14" fill="#141820"/>
+  <text x="662" y="100" text-anchor="middle" font-size="19" font-weight="700" fill="#F8F7F4">Miss → Generate</text>
+  <text x="662" y="128" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#5EEAD4">gemini-nano-banana-2.1</text>
+  <line x1="780" y1="107" x2="830" y2="107" stroke="#0F766E" stroke-width="3" marker-end="url(#a3c)"/>
+
+  <rect x="838" y="60" width="178" height="94" rx="14" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+  <text x="927" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#115E59">Save to GCS</text>
+  <text x="927" y="128" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#0F766E">Zero re-cost</text>
+</svg>
+</div>
 
 ---
 
@@ -780,12 +826,16 @@ You must use **AI-Driven TDD**. You cannot write the implementation until the AI
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Definition of Done
 
 - [ ] **100% Base Coverage**: Ensure existing demo app tests pass with 100% coverage.
 - [ ] **Feature TDD**: Implement "Smart Insurance" maintaining 100% coverage.
 - [ ] **Documentation**: Update `docs/DIAGRAMS.md`, `docs/ONBOARDING.md`, and `README.md`.
 - [ ] **Verification**: Submit proof of 100% coverage from `npm run test:coverage`.
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Valida siempre con <code>npm run test:run && npm run build</code>. Checklist completo en <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/week3/GUIA-PRACTICA-RENT-MY-GEAR.md">2026/week3/GUIA-PRACTICA-RENT-MY-GEAR.md</a>.</div>
 
 ---
 
@@ -805,13 +855,15 @@ You must use **AI-Driven TDD**. You cannot write the implementation until the AI
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Resources: Testing Strategy
 
 *   **[Rethinking Test Efficiency with AI](https://martinfowler.com/articles/2023-test-automation-ai.html)** - Martin Fowler's blog on effective AI testing.
 *   **[React Testing Library: Common Mistakes](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)** - Kent C. Dodds (Creator) on what NOT to do.
 *   **[Vitest vs Jest: A Performance Comparison](https://vitest.dev/guide/comparison.html)** - Why we chose Vitest for the modern stack.
-*   **[TDD with GitHub Copilot](https://github.blog/2023-08-30-how-to-use-github-copilot-for-test-driven-development/)** - Official guide on the "Test-First" workflow with AI.
 *   **[The V-Model in the Age of AI](https://towardsdatascience.com/the-v-model-for-ai-projects-9f892551525d)** - Adapting traditional verification models to generative AI.
+*   **[Guía práctica actualizada · Rent-My-Gear (TDD + Nano Banana 2.1)](https://github.com/ykro/ai-native-dev/blob/main/2026/week3/GUIA-PRACTICA-RENT-MY-GEAR.md)**
 
 ---
 

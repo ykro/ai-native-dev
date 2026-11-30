@@ -275,6 +275,41 @@ style: |
     font-weight: 500;
   }
   .takeaway strong { color: #FF8C66; }
+
+  /* Q4 2026 Update Badge & Callout */
+  .update-badge {
+    position: absolute;
+    top: 30px;
+    right: 76px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(20, 24, 32, 0.14);
+  }
+  .update-box {
+    margin-top: 16px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1.42;
+  }
+  .update-box strong {
+    color: var(--accent);
+  }
+  .update-box code {
+    background: #FFFFFF;
+    font-size: 0.85em;
+  }
+
   .diagram-wrap {
     margin-top: 14px;
     background: #FFFFFF;
@@ -310,7 +345,6 @@ PawsMatch is a **pet adoption application** designed to connect loving families 
 ![width:600px](../pawsmatch/assets/demo.webp)
 
 *Zero-latency swiping implementation with pre-fetch buffer.*
-
 
 ---
 
@@ -407,7 +441,6 @@ How an LLM processes your input probabilistically across four stages:
 
 <p style="margin-top: 16px; font-size: 19px; color: #6B7280; max-width: 100%;">Each generated token is appended to the context window and fed back into the next step.</p>
 
-
 ---
 
 # 2. Transformers: The Engine
@@ -423,29 +456,34 @@ The model assigns a "relevance score" to every word's relationship with every ot
 
 # Transformer Architecture
 
+<div class="diagram-wrap" style="padding:16px 20px;">
+<svg viewBox="0 0 1040 330" width="100%" height="310" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9z" fill="#D94E1F"/></marker></defs>
+  <rect x="40" y="14" width="420" height="302" rx="16" fill="#F8F7F4" stroke="#E2DFD7" stroke-width="2"/>
+  <text x="250" y="46" text-anchor="middle" font-size="18" font-family="JetBrains Mono, monospace" font-weight="700" fill="#6B7280">ENCODER</text>
+  <rect x="90" y="66" width="320" height="58" rx="10" fill="#FFFFFF" stroke="#D4D0C7" stroke-width="1.5"/>
+  <text x="250" y="101" text-anchor="middle" font-size="20" font-weight="600" fill="#141820">Input Embeddings</text>
+  <line x1="250" y1="124" x2="250" y2="152" stroke="#D94E1F" stroke-width="2.5" marker-end="url(#a1)"/>
+  <rect x="90" y="156" width="320" height="58" rx="10" fill="#141820"/>
+  <text x="250" y="191" text-anchor="middle" font-size="20" font-weight="700" fill="#F8F7F4">Self-Attention</text>
+  <line x1="250" y1="214" x2="250" y2="242" stroke="#D94E1F" stroke-width="2.5" marker-end="url(#a1)"/>
+  <rect x="90" y="246" width="320" height="54" rx="10" fill="#FFFFFF" stroke="#D4D0C7" stroke-width="1.5"/>
+  <text x="250" y="279" text-anchor="middle" font-size="19" font-weight="600" fill="#141820">Feed Forward (MLP)</text>
 
-```text
-      ENCODER                       DECODER
-+------------------+         +-------------------+
-| Input Embeddings |         | Output Embeddings |
-+--------+---------+         +---------+---------+
-         |                             |
-         v                             v
-+--------+---------+         +---------+---------+
-|  Self-Attention  |         |  Masked Attention |
-+--------+---------+         +---------+---------+
-         |                             |
-         v                             v
-+--------+---------+         +---------+---------+
-|   Feed Forward   |-------->|  Cross-Attention  |
-+------------------+         +---------+---------+
-                                       |
-                                       v
-                             +---------+---------+
-                             |    Feed Forward   |
-                             +-------------------+
-```
+  <line x1="410" y1="185" x2="574" y2="185" stroke="#D94E1F" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#a1)"/>
 
+  <rect x="530" y="14" width="470" height="302" rx="16" fill="#FFF1EC" stroke="#D94E1F" stroke-width="2"/>
+  <text x="765" y="46" text-anchor="middle" font-size="18" font-family="JetBrains Mono, monospace" font-weight="700" fill="#D94E1F">DECODER (MODERN LLMs)</text>
+  <rect x="580" y="66" width="370" height="58" rx="10" fill="#FFFFFF" stroke="#D94E1F" stroke-width="1.5"/>
+  <text x="765" y="101" text-anchor="middle" font-size="20" font-weight="600" fill="#141820">Output Embeddings + Position</text>
+  <line x1="765" y1="124" x2="765" y2="152" stroke="#D94E1F" stroke-width="2.5" marker-end="url(#a1)"/>
+  <rect x="580" y="156" width="370" height="58" rx="10" fill="#141820"/>
+  <text x="765" y="191" text-anchor="middle" font-size="20" font-weight="700" fill="#FF8C66">Masked Self-Attention</text>
+  <line x1="765" y1="214" x2="765" y2="242" stroke="#D94E1F" stroke-width="2.5" marker-end="url(#a1)"/>
+  <rect x="580" y="246" width="370" height="54" rx="10" fill="#FFFFFF" stroke="#D94E1F" stroke-width="1.5"/>
+  <text x="765" y="279" text-anchor="middle" font-size="19" font-weight="600" fill="#141820">Feed Forward → Softmax / Next Token</text>
+</svg>
+</div>
 
 ---
 
@@ -465,17 +503,20 @@ A token can be a word, part of a word, or a space.
 
 ---
 
-# 4. Context Window (Working Memory)
+<div class="update-badge">UPDATE</div>
 
-The **Context Window** is the maximum amount of text (input + output) the model can process at once.
+# 4. Context Window & Model Landscape
 
-If it falls out of the window, the model forgets it. The industry is racing towards "infinite context".
+The **Context Window** is the model's working memory (input + output). Choosing the right model tier matters as much as context size:
 
-| Model | Context Window |
-| :--- | :--- |
-| **Gemini 3 Pro** | 10M Tokens |
-| **Claude Opus 4.5** | 5M Tokens |
-| **GPT-5.2** | 2M Tokens |
+| Tier | Models (Q4 2026) | Best Use Case |
+| :--- | :--- | :--- |
+| **App · Fast / JSON** | **Gemini 3.8 Flash**, **Hydrogen** | Real-time apps, structured output, high volume |
+| **Native Image** | **Nano Banana 2.1** (`gemini-nano-banana-2.1`) | On-demand visual generation & editing |
+| **Daily Coding** | **Carbon**, **Sol 6.2** | Iterative SDLC, tool calling, ops & tests |
+| **Frontier Reasoning** | **Neon**, **Argon**, **Opus 5.5** | Multi-file architecture, deep debugging, audits |
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Los videos mencionan Gemini 3 Pro, Opus 4.5 y GPT-5.2. El principio sigue igual: usa modelos rápidos dentro de tu app y modelos de frontera en tu agente.</div>
 
 ---
 
@@ -514,6 +555,8 @@ If it falls out of the window, the model forgets it. The industry is racing towa
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Choosing the Right Tool
 
 The "AI Native" developer is not defined by a single tool, but by their ability to **orchestrate** them.
@@ -523,6 +566,8 @@ The "AI Native" developer is not defined by a single tool, but by their ability 
 *   **Speed & Polish**: Use **Cursor** for visual fixes, and UI verification.
 
 *The workflow is flexible—adapt it to your immediate needs.*
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En Q4 2026 el ecosistema principal de <em>harnesses</em> incluye <strong>Claude Code</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong> y <strong>Codex</strong>. Separa siempre el <em>Engine</em> (modelo) del <em>Harness</em> (herramienta) y controla el repo con <code>AGENTS.md</code> y tests.</div>
 
 ---
 
@@ -588,12 +633,16 @@ It involves curating the "System Prompt", identifying necessary files, and manag
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Example: One Shot + Tool Calling
 **(Phase 1 Prompt)**
 
 > We are building a web app called PawsMatch... Use uv to initialize a new Python project inside a folder named asset-generation/. Install google-genai and create a script named main.py. This script must use gemini-3-flash-preview to generate a pets.json file containing 50 dog profiles... Create a README.md... Verify the existence of both files using terminal tools and run the script.
 
 *Note the tool calling instruction: "Verify the existence..."*
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En el repo actualizado, <code>asset-generation/main.py</code> usa <code>gemini-3.8-flash</code> (vía <code>GEMINI_MODEL</code>) con salida estructurada <code>response_schema=list[PetProfile]</code> en Pydantic en lugar de limpiar bloques Markdown a mano.</div>
 
 ---
 
@@ -837,6 +886,8 @@ export const fetchRandomPetProfile = async (): Promise<PetProfile> => {
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # Definition of Done
 
 - [ ] Project compiles/runs without errors.
@@ -846,7 +897,11 @@ export const fetchRandomPetProfile = async (): Promise<PetProfile> => {
 - [ ] Responsive mobile-first design.
 - [ ] README.md documents the new stack and how to run it.
 
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> El repo de referencia corre hoy sobre <strong>React 19, Vite 8 y Vitest 5</strong>. Revisa el checklist pre-entrega en <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/week1/GUIA-PRACTICA-PAWSMATCH.md">2026/week1/GUIA-PRACTICA-PAWSMATCH.md</a>.</div>
+
 ---
+
+<div class="update-badge">UPDATE</div>
 
 # Resources
 
@@ -859,6 +914,8 @@ export const fetchRandomPetProfile = async (): Promise<PetProfile> => {
 - [Chain-of-Thought Prompting Elicits Reasoning (Paper)](https://arxiv.org/abs/2201.11903) - The original Google Research paper.
 - [ReAct: Synergizing Reasoning and Acting (Paper)](https://react-lm.github.io/) - The foundation of Agentic AI.
 - [Building LLM Applications for Production (Chip Huyen)](https://huyenchip.com/2023/04/11/llm-engineering.html)
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Guía maestra de SDKs y modelos recientes (Neon, Argon, Carbon, Hydrogen, Opus 5.5, Sol 6.2): <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/ACTUALIZACION-MODELOS-Y-CODIGO.md">ACTUALIZACION-MODELOS-Y-CODIGO.md</a>.</div>
 
 ---
 
