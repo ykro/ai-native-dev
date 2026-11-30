@@ -351,13 +351,13 @@ style: |
 
 # Rent My Gear: Visual Discovery
 
-<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../rent-my-gear/assets/home_demo.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
+<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../rent-my-gear/assets/slide-home.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
 
 ---
 
 # Rent My Gear: Rental Flow
 
-<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../rent-my-gear/assets/detail_demo.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
+<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../rent-my-gear/assets/slide-rental.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
 
 ---
 

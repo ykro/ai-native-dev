@@ -344,13 +344,13 @@ TraveLens is an **AI-powered travel planning application** built with Next.js 16
 
 # TraveLens Demo: Visual Discovery
 
-<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../travelensapp/assets/home_demo.webp" style="max-height:470px;width:auto;object-fit:contain;" /></div>
+<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../travelensapp/assets/slide-home.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
 
 ---
 
 # TraveLens Demo: AI Planning
 
-<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../travelensapp/assets/detail_demo.webp" style="max-height:470px;width:auto;object-fit:contain;" /></div>
+<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../travelensapp/assets/slide-detail.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
 
 ---
 

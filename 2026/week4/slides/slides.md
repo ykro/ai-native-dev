@@ -345,7 +345,7 @@ style: |
 
 # TraderPulse · Live Dashboard
 
-<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../traderpulse/assets/demo-screenshot.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
+<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../traderpulse/assets/slide-dashboard.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
 
 ---
 

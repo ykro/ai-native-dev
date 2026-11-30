@@ -330,21 +330,29 @@ style: |
 
 # Introduction: PawsMatch
 
-PawsMatch is a **pet adoption application** designed to connect loving families with pets in need.
-
-- **Objective**: Tinder-like interface for adopting pets.
-- **Tech Stack**: React, Vite, Tailwind CSS, Framer Motion.
-- **UX**: Premium, mobile-first, glassmorphism design.
-
-![bg right:40% 80%](../pawsmatch/assets/screenshot.png)
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;margin-top:8px;">
+<div>
+<p>PawsMatch is a <strong>pet adoption application</strong> designed to connect loving families with pets in need.</p>
+<ul>
+<li><strong>Objective:</strong> Tinder-like interface for adopting pets.</li>
+<li><strong>Tech Stack:</strong> React 19, Vite 8, Tailwind CSS, Framer Motion.</li>
+<li><strong>UX:</strong> Mobile-first card stack with pre-fetch buffer.</li>
+</ul>
+</div>
+<div style="display:flex;justify-content:center;">
+<img src="../pawsmatch/assets/slide-home.png" style="max-height:430px;width:100%;object-fit:cover;border:1.5px solid #E2DFD7;" />
+</div>
+</div>
 
 ---
 
-# Demo
+# Demo: PawsMatch
 
-![width:600px](../pawsmatch/assets/demo.webp)
+<div style="display:flex;justify-content:center;margin-top:4px;">
+<img src="../pawsmatch/assets/slide-adopt.png" style="max-height:430px;width:auto;object-fit:contain;border:1.5px solid #E2DFD7;" />
+</div>
 
-*Zero-latency swiping implementation with pre-fetch buffer.*
+<p style="text-align:center;margin-top:14px;font-size:20px;color:#6B7280;max-width:100%;"><em>Zero-latency swiping implementation with pre-fetch buffer and instant adoption confirmation.</em></p>
 
 ---
 

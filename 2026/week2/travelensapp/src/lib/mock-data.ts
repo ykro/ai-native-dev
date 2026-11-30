@@ -23,9 +23,9 @@ export const MOCK_DESTINATIONS = [
         title: "Santorini, Greece",
         description: "Cúpulas azules icónicas sobre el mar Egeo.",
         urls: {
-            regular: "https://images.unsplash.com/photo-1613395877344-13d4c79e4284?w=800&q=80",
-            full: "https://images.unsplash.com/photo-1613395877344-13d4c79e4284?w=1600&q=80",
-            small: "https://images.unsplash.com/photo-1613395877344-13d4c79e4284?w=400&q=80"
+            regular: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80",
+            full: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1600&q=80",
+            small: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=400&q=80"
         },
         user: {
             name: "Ryan Spencer",
@@ -39,9 +39,9 @@ export const MOCK_DESTINATIONS = [
         title: "Banff, Canada",
         description: "Lago Moraine con picos nevados y aguas turquesas.",
         urls: {
-            regular: "https://images.unsplash.com/photo-1533052060569-82958d68784d?w=800&q=80",
-            full: "https://images.unsplash.com/photo-1533052060569-82958d68784d?w=1600&q=80",
-            small: "https://images.unsplash.com/photo-1533052060569-82958d68784d?w=400&q=80"
+            regular: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=800&q=80",
+            full: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1600&q=80",
+            small: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=400&q=80"
         },
         user: {
             name: "John Lee",
