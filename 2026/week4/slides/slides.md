@@ -1,41 +1,287 @@
 ---
 marp: true
-theme: gaia
+size: 16:9
 paginate: true
-footer: 'AI Native Dev - Universidad Galileo'
 math: mathjax
+footer: 'AI Native Dev · Week 4 · Delivery & The Future · @adriancs.tech'
 style: |
-  section {
-    font-family: 'Inter', sans-serif;
-    font-size: 26px;
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
+
+  :root {
+    --paper: #F8F7F4;
+    --paper-deep: #EFECE6;
+    --ink: #141820;
+    --ink-soft: #3F4451;
+    --muted: #6B7280;
+    --accent: #4338CA;
+    --accent-soft: #EEF2FF;
+    --rule: #E2DFD7;
+    --code-bg: #141820;
   }
+
+  section {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 24px;
+    line-height: 1.48;
+    padding: 60px 76px 76px;
+    justify-content: flex-start;
+  }
+
+  section::after {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: var(--muted);
+    right: 76px;
+    bottom: 28px;
+  }
+
+  footer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    left: 76px;
+    bottom: 28px;
+    letter-spacing: 0.03em;
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--ink);
+    margin: 0 0 22px 0;
+    padding-left: 22px;
+    border-left: 9px solid var(--accent);
+  }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 12px 0 12px 0;
+  }
+
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 10px 0 8px 0;
+  }
+
+  p {
+    color: var(--ink-soft);
+    margin: 0 0 14px 0;
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--accent);
+  }
+
+  ul, ol {
+    margin: 6px 0 14px 0;
+    padding-left: 26px;
+  }
+
+  li {
+    margin-bottom: 8px;
+    color: var(--ink-soft);
+  }
+
+  li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  blockquote {
+    background: #FFFFFF;
+    border-left: 5px solid var(--accent);
+    border-radius: 0 14px 14px 0;
+    margin: 16px 0;
+    padding: 16px 24px;
+    color: var(--ink);
+    box-shadow: 0 8px 24px rgba(20, 24, 32, 0.05);
+  }
+
+  blockquote p {
+    margin: 0;
+    color: var(--ink);
+  }
+
   code {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75em;
+    font-size: 0.8em;
+    background: var(--paper-deep);
+    color: var(--ink);
+    padding: 2px 7px;
+    border-radius: 6px;
   }
-  blockquote {
-    background: #f0f0f0;
-    border-left: 10px solid #ccc;
-    margin: 1.5em 10px;
-    padding: 0.5em 10px;
+
+  pre {
+    background: var(--code-bg);
+    color: #F3F4F6;
+    border-radius: 14px;
+    padding: 18px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 28px rgba(20, 24, 32, 0.14);
+    margin: 12px 0;
+    overflow: hidden;
   }
-  h1, h2, h3 {
-    color: #2563eb;
+
+  pre code {
+    background: transparent;
+    color: #F3F4F6;
+    padding: 0;
+    font-size: 16.5px;
+    line-height: 1.45;
   }
-  li {
-    margin-bottom: 0.5em;
-  }
+
   table {
+    display: table;
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #FFFFFF;
+    border: 1.5px solid var(--rule);
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 20px;
+    margin: 14px 0;
+    box-shadow: 0 8px 24px rgba(20, 24, 32, 0.04);
   }
-  th, td {
-    border: 1px solid #ddd;
-    padding: 12px;
+
+  th {
+    background: #141820;
+    color: #F8F7F4;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    padding: 12px 16px;
     text-align: left;
   }
-  th {
-    background-color: #f2f2f2;
+
+  td {
+    border-top: 1px solid var(--rule);
+    padding: 11px 16px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  tr:nth-child(even) td {
+    background: #FAF9F6;
+  }
+
+  img {
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(20, 24, 32, 0.14);
+  }
+
+  /* Cover & Topic Dividers (Dark Ink Editorial) */
+  section.lead {
+    background: radial-gradient(circle at 86% 24%, rgba(67, 56, 202, 0.24) 0%, rgba(17, 21, 30, 0) 48%), #11151E;
+    color: #F8F7F4;
+    justify-content: center;
+    padding: 76px 96px;
+  }
+
+  section.lead::before {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 4px;
+    margin-bottom: 28px;
+  }
+
+  section.lead h1 {
+    font-size: 72px;
+    color: #F8F7F4;
+    border-left: none;
+    padding-left: 0;
+    margin-bottom: 16px;
+    line-height: 1.02;
+  }
+
+  section.lead h2 {
+    font-size: 34px;
+    color: var(--accent);
+    margin: 0 0 22px 0;
+  }
+
+  section.lead h3, section.lead p {
+    color: #B6BECC;
+    font-size: 24px;
+  }
+
+  section.lead strong {
+    color: #F8F7F4;
+  }
+
+  section.lead footer,
+  section.lead::after {
+    display: none;
+  }
+
+  /* Editorial Duel & Vector Diagram helpers */
+  .duel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 18px;
+  }
+  .panel {
+    border-radius: 16px;
+    padding: 26px 30px;
+  }
+  .panel-muted {
+    background: var(--paper-deep);
+    border: 1.5px solid var(--rule);
+  }
+  .panel-accent {
+    background: #FFFFFF;
+    border: 2px solid var(--accent);
+    box-shadow: 0 14px 36px rgba(20, 24, 32, 0.07);
+  }
+  .panel-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .panel-muted .panel-tag { color: var(--muted); }
+  .panel-accent .panel-tag { color: var(--accent); }
+  .takeaway {
+    margin-top: 24px;
+    padding: 18px 26px;
+    border-radius: 14px;
+    background: #11151E;
+    color: #F8F7F4;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .takeaway strong { color: #FF8C66; }
+  .diagram-wrap {
+    margin-top: 14px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--rule);
+    border-radius: 18px;
+    padding: 18px 24px;
+    box-shadow: 0 10px 28px rgba(20, 24, 32, 0.05);
   }
 ---
 
@@ -43,8 +289,7 @@ style: |
 
 # AI Native Dev
 ## Week 4
-### Adrián Catalan
-adriancatalan@galileo.edu
+### Adrián Catalán · @adriancs.tech · Universidad Galileo
 
 ---
 
@@ -59,7 +304,7 @@ adriancatalan@galileo.edu
 
 ---
 
-![bg 80%](../traderpulse/assets/demo-screenshot.png)
+<div style="display:flex;justify-content:center;margin-top:10px;"><img src="../traderpulse/assets/demo-screenshot.png" style="max-height:470px;width:auto;object-fit:contain;" /></div>
 
 ---
 

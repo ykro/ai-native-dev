@@ -1,41 +1,287 @@
 ---
 marp: true
-theme: gaia
+size: 16:9
 paginate: true
-footer: 'AI Native Dev - Universidad Galileo'
 math: mathjax
+footer: 'AI Native Dev · Week 1 · The AI-Native Mindset · @adriancs.tech'
 style: |
-  section {
-    font-family: 'Inter', sans-serif;
-    font-size: 26px;
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
+
+  :root {
+    --paper: #F8F7F4;
+    --paper-deep: #EFECE6;
+    --ink: #141820;
+    --ink-soft: #3F4451;
+    --muted: #6B7280;
+    --accent: #D94E1F;
+    --accent-soft: #FFF1EC;
+    --rule: #E2DFD7;
+    --code-bg: #141820;
   }
+
+  section {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 24px;
+    line-height: 1.48;
+    padding: 60px 76px 76px;
+    justify-content: flex-start;
+  }
+
+  section::after {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: var(--muted);
+    right: 76px;
+    bottom: 28px;
+  }
+
+  footer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    left: 76px;
+    bottom: 28px;
+    letter-spacing: 0.03em;
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--ink);
+    margin: 0 0 22px 0;
+    padding-left: 22px;
+    border-left: 9px solid var(--accent);
+  }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 12px 0 12px 0;
+  }
+
+  h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 10px 0 8px 0;
+  }
+
+  p {
+    color: var(--ink-soft);
+    margin: 0 0 14px 0;
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--accent);
+  }
+
+  ul, ol {
+    margin: 6px 0 14px 0;
+    padding-left: 26px;
+  }
+
+  li {
+    margin-bottom: 8px;
+    color: var(--ink-soft);
+  }
+
+  li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  blockquote {
+    background: #FFFFFF;
+    border-left: 5px solid var(--accent);
+    border-radius: 0 14px 14px 0;
+    margin: 16px 0;
+    padding: 16px 24px;
+    color: var(--ink);
+    box-shadow: 0 8px 24px rgba(20, 24, 32, 0.05);
+  }
+
+  blockquote p {
+    margin: 0;
+    color: var(--ink);
+  }
+
   code {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75em;
+    font-size: 0.8em;
+    background: var(--paper-deep);
+    color: var(--ink);
+    padding: 2px 7px;
+    border-radius: 6px;
   }
-  blockquote {
-    background: #f0f0f0;
-    border-left: 10px solid #ccc;
-    margin: 1.5em 10px;
-    padding: 0.5em 10px;
+
+  pre {
+    background: var(--code-bg);
+    color: #F3F4F6;
+    border-radius: 14px;
+    padding: 18px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 28px rgba(20, 24, 32, 0.14);
+    margin: 12px 0;
+    overflow: hidden;
   }
-  h1, h2 {
-    color: #2563eb;
+
+  pre code {
+    background: transparent;
+    color: #F3F4F6;
+    padding: 0;
+    font-size: 16.5px;
+    line-height: 1.45;
   }
-  li {
-    margin-bottom: 0.5em;
-  }
+
   table {
+    display: table;
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #FFFFFF;
+    border: 1.5px solid var(--rule);
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 20px;
+    margin: 14px 0;
+    box-shadow: 0 8px 24px rgba(20, 24, 32, 0.04);
   }
-  th, td {
-    border: 1px solid #ddd;
-    padding: 12px;
+
+  th {
+    background: #141820;
+    color: #F8F7F4;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    padding: 12px 16px;
     text-align: left;
   }
-  th {
-    background-color: #f2f2f2;
+
+  td {
+    border-top: 1px solid var(--rule);
+    padding: 11px 16px;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  tr:nth-child(even) td {
+    background: #FAF9F6;
+  }
+
+  img {
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(20, 24, 32, 0.14);
+  }
+
+  /* Cover & Topic Dividers (Dark Ink Editorial) */
+  section.lead {
+    background: radial-gradient(circle at 86% 24%, rgba(217, 78, 31, 0.24) 0%, rgba(17, 21, 30, 0) 48%), #11151E;
+    color: #F8F7F4;
+    justify-content: center;
+    padding: 76px 96px;
+  }
+
+  section.lead::before {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 4px;
+    margin-bottom: 28px;
+  }
+
+  section.lead h1 {
+    font-size: 72px;
+    color: #F8F7F4;
+    border-left: none;
+    padding-left: 0;
+    margin-bottom: 16px;
+    line-height: 1.02;
+  }
+
+  section.lead h2 {
+    font-size: 34px;
+    color: var(--accent);
+    margin: 0 0 22px 0;
+  }
+
+  section.lead h3, section.lead p {
+    color: #B6BECC;
+    font-size: 24px;
+  }
+
+  section.lead strong {
+    color: #F8F7F4;
+  }
+
+  section.lead footer,
+  section.lead::after {
+    display: none;
+  }
+
+  /* Editorial Duel & Vector Diagram helpers */
+  .duel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 18px;
+  }
+  .panel {
+    border-radius: 16px;
+    padding: 26px 30px;
+  }
+  .panel-muted {
+    background: var(--paper-deep);
+    border: 1.5px solid var(--rule);
+  }
+  .panel-accent {
+    background: #FFFFFF;
+    border: 2px solid var(--accent);
+    box-shadow: 0 14px 36px rgba(20, 24, 32, 0.07);
+  }
+  .panel-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .panel-muted .panel-tag { color: var(--muted); }
+  .panel-accent .panel-tag { color: var(--accent); }
+  .takeaway {
+    margin-top: 24px;
+    padding: 18px 26px;
+    border-radius: 14px;
+    background: #11151E;
+    color: #F8F7F4;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .takeaway strong { color: #FF8C66; }
+  .diagram-wrap {
+    margin-top: 14px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--rule);
+    border-radius: 18px;
+    padding: 18px 24px;
+    box-shadow: 0 10px 28px rgba(20, 24, 32, 0.05);
   }
 ---
 
@@ -43,8 +289,7 @@ style: |
 
 # AI Native Dev
 ## Week 1
-### Adrián Catalan
-adriancatalan@galileo.edu
+### Adrián Catalán · @adriancs.tech · Universidad Galileo
 
 ---
 
@@ -71,12 +316,30 @@ PawsMatch is a **pet adoption application** designed to connect loving families 
 
 # What does "AI Native" mean?
 
-It represents a **paradigm shift** in how we build software.
+It represents a **paradigm shift** in how we design, build, and verify software.
 
-*   **Old Way**: You write code -> You Google errors/use Stack Overflow -> You write tests.
-*   **AI Native**: You **orchestrate** models to write code, debug, and test *for* you.
+<div class="duel">
+  <div class="panel panel-muted">
+    <div class="panel-tag">Old Way</div>
+    <ul>
+      <li>You write every line manually</li>
+      <li>You Google errors and Stack Overflow</li>
+      <li>You write boilerplate and tests last</li>
+    </ul>
+  </div>
+  <div class="panel panel-accent">
+    <div class="panel-tag">AI Native</div>
+    <ul>
+      <li>You <strong>orchestrate</strong> models and agents</li>
+      <li>You define context, specs, and contracts</li>
+      <li>Agents write, debug, and test under your judgment</li>
+    </ul>
+  </div>
+</div>
 
-*You cease to be just a "coder" and become an "Apply-er" of Intelligence.*
+<div class="takeaway">
+  You cease to be just a coder and become a <strong>director of intelligence</strong>.
+</div>
 
 ---
 
@@ -112,21 +375,37 @@ An **LLM** is a probabilistic system trained to predict the next token in a sequ
 
 # LLM Flow Diagram
 
-How an LLM processes your input:
+How an LLM processes your input probabilistically across four stages:
 
+<div class="diagram-wrap">
+<svg viewBox="0 0 1080 285" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D94E1F" />
+    </marker>
+  </defs>
+  <rect x="16" y="42" width="190" height="106" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="111" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#141820">Input Text</text>
+  <text x="111" y="118" text-anchor="middle" font-size="16" font-family="JetBrains Mono, monospace" fill="#6B7280">Tokenization</text>
+  <line x1="206" y1="95" x2="264" y2="95" stroke="#D94E1F" stroke-width="3" marker-end="url(#arr)"/>
+  <rect x="272" y="42" width="190" height="106" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
+  <text x="367" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#141820">Token IDs</text>
+  <text x="367" y="118" text-anchor="middle" font-size="16" font-family="JetBrains Mono, monospace" fill="#6B7280">[15496, 995]</text>
+  <line x1="462" y1="95" x2="520" y2="95" stroke="#D94E1F" stroke-width="3" marker-end="url(#arr)"/>
+  <rect x="528" y="34" width="236" height="122" rx="16" fill="#141820"/>
+  <text x="646" y="88" text-anchor="middle" font-size="23" font-weight="700" fill="#F8F7F4">Model Layers</text>
+  <text x="646" y="118" text-anchor="middle" font-size="16" font-family="JetBrains Mono, monospace" fill="#FF8C66">Self-Attention + MLP</text>
+  <line x1="764" y1="95" x2="822" y2="95" stroke="#D94E1F" stroke-width="3" marker-end="url(#arr)"/>
+  <rect x="830" y="42" width="230" height="106" rx="14" fill="#FFF1EC" stroke="#D94E1F" stroke-width="2.5"/>
+  <text x="945" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#141820">Logits → Token</text>
+  <text x="945" y="118" text-anchor="middle" font-size="16" font-family="JetBrains Mono, monospace" fill="#D94E1F">Probabilistic Decoding</text>
+  <path d="M 945 148 L 945 244 L 367 244 L 367 156" fill="none" stroke="#141820" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arr)"/>
+  <rect x="520" y="224" width="276" height="40" rx="20" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="1.5"/>
+  <text x="658" y="250" text-anchor="middle" font-size="16" font-family="JetBrains Mono, monospace" font-weight="600" fill="#141820">Autoregressive loop</text>
+</svg>
+</div>
 
-```text
-+------------+       +-----------+       +--------------+
-| Input Text | ----> | Token IDs | ----> | Model Layers |
-+------------+       +-----------+       +-------+------+
-(Tokenization)       (Processing)                |
-                                                 | (Probabilities)
-                                                 v
-                     +--------------+      +----------+
-                     | Output Token | <--- |  Logits  |
-                     +--------------+      +----------+
-                        (Decoding)
-```
+<p style="margin-top: 16px; font-size: 19px; color: #6B7280; max-width: 100%;">Each generated token is appended to the context window and fed back into the next step.</p>
 
 
 ---
