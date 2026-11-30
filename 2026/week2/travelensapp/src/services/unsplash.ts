@@ -1,5 +1,16 @@
 import { createApi } from 'unsplash-js';
 import nodeFetch, { Response as NodeFetchResponse, RequestInit as NodeFetchInit } from 'node-fetch';
+import { MOCK_DESTINATIONS } from '@/lib/mock-data';
+
+function getMockDestinations(): Destination[] {
+    return MOCK_DESTINATIONS.map((m) => ({
+        ...m,
+        urls: { ...m.urls, thumb: m.urls.small },
+        cityName: m.title.split(',')[0],
+        gridTitle: m.title,
+        gridSubtitle: m.description,
+    }));
+}
 
 // Custom Fetch Wrapper
 const fetchWithLogging = async (url: string, init: NodeFetchInit) => {
@@ -55,6 +66,9 @@ export const UnsplashService = {
 
     // 1. Fetch Popular (HOMEPAGE Mode)
     fetchPopular: async (): Promise<Destination[]> => {
+        if (!process.env.UNSPLASH_ACCESS_KEY) {
+            return getMockDestinations();
+        }
         try {
             const TOP_CITIES = [
                 'Paris', 'Rome', 'London', 'New York', 'Tokyo', 'Barcelona', 'Dubai', 'Singapore', 'Amsterdam', 'Bangkok',
@@ -101,6 +115,16 @@ export const UnsplashService = {
 
     // 2. Search Destinations (SEARCH Mode)
     searchDestinations: async (query: string): Promise<Destination[]> => {
+        if (!process.env.UNSPLASH_ACCESS_KEY) {
+            const q = query.toLowerCase();
+            const hits = getMockDestinations().filter(
+                (d) =>
+                    d.title.toLowerCase().includes(q) ||
+                    d.description.toLowerCase().includes(q) ||
+                    d.tags.some((t) => t.toLowerCase().includes(q))
+            );
+            return hits.length > 0 ? hits : getMockDestinations();
+        }
         try {
             const finalQuery = query + ' travel';
             // console.log(`[Unsplash] Search Query: "${finalQuery}"`);
@@ -126,6 +150,9 @@ export const UnsplashService = {
 
     // 3. Details
     fetchById: async (id: string): Promise<Destination | null> => {
+        if (!process.env.UNSPLASH_ACCESS_KEY) {
+            return getMockDestinations().find((d) => d.id === id) || getMockDestinations()[0] || null;
+        }
         try {
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 8000);
@@ -145,6 +172,9 @@ export const UnsplashService = {
 
     // 4. Fetch Related
     fetchRelated: async (locationBase: string, tags: string[] = [], excludedId?: string, fallbackCity?: string): Promise<Destination[]> => {
+        if (!process.env.UNSPLASH_ACCESS_KEY) {
+            return getMockDestinations().filter((d) => d.id !== excludedId);
+        }
         try {
             // console.log(`[Unsplash] fetchRelated called with: locationBase="${locationBase}", tags=${tags.length}, fallbackCity="${fallbackCity}"`);
             // USER REQUEST: "en la primera query no veo todos los tags" -> Increase tag slice
