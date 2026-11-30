@@ -1,19 +1,22 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import { getEnv } from "@/config/env";
 import { uploadImageFromBase64 } from "./storageService";
 import { getGearById, updateGearImage } from "./inventoryService";
 import { GearItem, CATEGORIES } from "@/lib/validation";
 
-// Lazy-initialized Gemini client
-let genAI: GoogleGenerativeAI | null = null;
+const DEFAULT_IMAGE_MODEL =
+  process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-2.1";
+
+// Lazy-initialized Gemini client (@google/genai)
+let genAI: GoogleGenAI | null = null;
 
 /**
  * Get the Gemini AI client
  */
-function getGenAIClient(): GoogleGenerativeAI {
+function getGenAIClient(): GoogleGenAI {
   if (genAI === null) {
     const env = getEnv();
-    genAI = new GoogleGenerativeAI(env.NANO_BANANA_API_KEY);
+    genAI = new GoogleGenAI({ apiKey: env.NANO_BANANA_API_KEY });
   }
   return genAI;
 }
@@ -33,33 +36,22 @@ Show the product from a 3/4 angle that highlights its features and build quality
 }
 
 /**
- * Generate an image using Nano Banana (Gemini) AI
+ * Generate an image using Nano Banana (Gemini) AI via @google/genai
  * Returns the base64 image data
  */
 async function generateImageWithAI(item: GearItem): Promise<string> {
   const client = getGenAIClient();
-  const model = client.getGenerativeModel({ model: "gemini-2.0-flash-exp" });
-
   const prompt = generateImagePrompt(item);
 
   try {
-    const result = await model.generateContent({
-      contents: [
-        {
-          role: "user",
-          parts: [
-            {
-              text: prompt,
-            },
-          ],
-        },
-      ],
-      generationConfig: {
-        responseModalities: ["image", "text"],
+    const response = await client.models.generateContent({
+      model: DEFAULT_IMAGE_MODEL,
+      contents: prompt,
+      config: {
+        responseModalities: ["IMAGE", "TEXT"],
       },
-    } as Parameters<typeof model.generateContent>[0]);
+    });
 
-    const response = result.response;
     const parts = response.candidates?.[0]?.content?.parts;
 
     if (!parts || parts.length === 0) {
@@ -68,7 +60,7 @@ async function generateImageWithAI(item: GearItem): Promise<string> {
 
     // Find the image part in the response
     for (const part of parts) {
-      if ("inlineData" in part && part.inlineData?.data) {
+      if (part.inlineData?.data) {
         return part.inlineData.data;
       }
     }

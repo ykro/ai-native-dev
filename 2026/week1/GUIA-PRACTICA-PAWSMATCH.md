@@ -1,0 +1,32 @@
+# Guía práctica actualizada · Unidad 1: PawsMatch
+
+Esta guía complementa los videos de la Unidad 1 con el estado actual del código en [`2026/week1/pawsmatch/`](./pawsmatch/).
+
+## 1. Qué cambió en el código
+- **`pawsmatch/app`**: corre sobre React 19, Vite 8, Tailwind CSS 4 y Vitest 5.
+- **`pawsmatch/asset-generation/main.py`**: usa `google-genai` con `gemini-3.8-flash` (configurable con `GEMINI_MODEL`) y salida JSON validada por esquema Pydantic (`response_schema=list[PetProfile]`), eliminando la limpieza manual de bloques Markdown.
+
+## 2. Cómo correrlo localmente
+```bash
+cd 2026/week1/pawsmatch/app
+npm install
+npm run dev
+```
+Para regenerar perfiles con IA (opcional):
+```bash
+cd 2026/week1/pawsmatch/asset-generation
+GEMINI_API_KEY=tu_clave python3 main.py
+```
+
+## 3. Checklist antes de enviar al auto-grader
+- [ ] El repositorio compila sin errores (`npm run build`).
+- [ ] Se muestran tarjetas de mascotas con nombre, foto y biografía.
+- [ ] Existen acciones funcionales para aprobar (like/adoptar) y descartar (pass/siguiente), actualizando el estado de la pila.
+- [ ] Al aprobar una mascota aparece una confirmación clara de adopción.
+- [ ] Al terminar la pila de mascotas la interfaz muestra un estado vacío limpio con opción de reiniciar o continuar.
+- [ ] Si elegiste el reto en otro stack, asegúrate de mantener una interfaz clara y scripts estándar en `package.json`.
+
+## 4. Práctica adicional recomendada
+1. Pide a tu agente (con `Neon`, `Carbon`, `Opus 5.5` o `Sol 6.2`) que agregue un filtro por energía o tamaño usando un contrato de tipos explícito en `src/types/pet.ts`.
+2. Exige que escriba pruebas unitarias en `vitest` **antes** de modificar `usePetStack.ts`.
+3. Corre `npm test` y verifica que no queden advertencias de TypeScript.

@@ -4,10 +4,11 @@ from functools import lru_cache
 class Settings(BaseSettings):
     APP_NAME: str = "TraderPulse API"
     VERSION: str = "1.0.0"
-    
+
     # External APIs
-    GEMINI_API_KEY: str
-    
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.8-flash"
+
     # CORS (comma separated list of origins)
     CORS_ORIGINS: str = "http://localhost:3000"
 
