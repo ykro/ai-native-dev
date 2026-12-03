@@ -149,6 +149,16 @@ style: |
     line-height: 1.45;
   }
 
+  /* Code tokens: light colors for the dark code background */
+  pre code .hljs-keyword, pre code .hljs-type, pre code .hljs-template-tag, pre code .hljs-doctag { color: #FF7B72 !important; }
+  pre code .hljs-title, pre code .hljs-title.function_, pre code .hljs-title.class_ { color: #D2A8FF !important; }
+  pre code .hljs-attr, pre code .hljs-attribute, pre code .hljs-literal, pre code .hljs-number, pre code .hljs-operator, pre code .hljs-variable, pre code .hljs-meta { color: #79C0FF !important; }
+  pre code .hljs-string, pre code .hljs-regexp, pre code .hljs-meta .hljs-string { color: #A5D6A7 !important; }
+  pre code .hljs-built_in, pre code .hljs-symbol, pre code .hljs-subst { color: #FFA657 !important; }
+  pre code .hljs-name, pre code .hljs-selector-tag, pre code .hljs-quote { color: #7EE787 !important; }
+  pre code .hljs-comment, pre code .hljs-code, pre code .hljs-formula { color: #9CA3AF !important; }
+  pre code .hljs-params { color: #F3F4F6 !important; }
+
   table {
     display: table;
     width: 100%;
@@ -309,6 +319,9 @@ style: |
     background: #FFFFFF;
     font-size: 0.85em;
   }
+
+  .big-table table { font-size: 26px; }
+  .big-table td, .big-table th { padding: 14px 18px; }
 
   .diagram-wrap {
     margin-top: 14px;
@@ -655,12 +668,16 @@ In an Agentic SDLC, the "Output" of one agent becomes the **Immutable Context** 
 
 # Comparison: Context Management
 
+<div class="big-table">
+
 | Feature | Traditional | Agentic |
 | :--- | :--- | :--- |
 | **Medium** | Meetings / Syncs | Files / Prompts |
 | **Latency** | Hours/Days | Milliseconds |
 | **Risk** | "Context Drift" (Forgetting) | "Hallucination" (Inventing) |
 | **Fix** | Documentation | Structuring Context (RAG) |
+
+</div>
 
 ---
 
@@ -678,12 +695,16 @@ Using Agents turns the SDLC into a series of **Feedback Loops**.
 
 # Automation vs Agentic
 
+<div class="big-table">
+
 | Feature | Traditional Automation | Agentic Workflow |
 | :--- | :--- | :--- |
 | **Trigger** | Script run manually/CI | Autonomous decision |
 | **Logic** | `if/else` rigid paths | LLM Reasoning |
 | **Failure** | Crashes on error | Self-corrects / Retries |
 | **Role** | Tool | Collaborator |
+
+</div>
 
 ---
 
@@ -697,7 +718,7 @@ The critical part of an Agentic Workflow is not the *Agent*, but the **Hand-off*
 1.  **File Based**: Agent A writes to `src/`. Agent B reads `src/`.
 2.  **Interface Based**: Architect defines `interfaces`. Frontend implements `UI`. Backend implements `Data`. Both adhere to the Architect's Interface.
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En Q4 2026 los roles se operan como <strong>Skills, subagentes y archivos <code>AGENTS.md</code></strong> con contratos tipados (Zod / TypeScript) para mantener contexto limpio entre pasos.</div>
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Hoy los roles se operan como <strong>Skills, subagentes y archivos <code>AGENTS.md</code></strong>: el agente lee ese archivo antes de tocar el código. TraveLens trae el suyo (estructura y comandos) en <code>travelensapp/AGENTS.md</code>, y el contrato entre pasos es una interface de TypeScript, <code>TravelPlan</code>. Más ejemplos: <code>week1/pawsmatch/AGENTS.md</code> y <code>week3/rent-my-gear/AGENTS.md</code>.</div>
 
 ---
 
@@ -915,7 +936,7 @@ export function cn(...inputs: ClassValue[]) {
 
 **Design Engineering**
 
-*   [Components as Data: The future of UI](https://rauchg.com/2023/ai-components) - *Guillermo Rauch.*
+*   [Announcing v0: Generative UI](https://vercel.com/blog/announcing-v0-generative-ui) - *Vercel.*
 *   [Generative UI & Vercel AI SDK](https://vercel.com/blog/ai-sdk-3-generative-ui) - *Concept deep dive.*
 *   [Gestalt Principles in UI Design](https://www.usertesting.com/blog/gestalt-principles) - *Theory.*
 *   [Design Engineering at Vercel](https://vercel.com/blog/design-engineering-at-vercel) - *Rauno Freiberg.*

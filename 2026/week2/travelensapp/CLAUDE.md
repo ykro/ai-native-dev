@@ -9,16 +9,18 @@ npm run dev      # Start development server (http://localhost:3000)
 npm run build    # Production build
 npm run start    # Run production server
 npm run lint     # Run ESLint
+npm test         # Vitest + Testing Library (vitest run)
 ```
 
-No test framework is configured. Mock data for manual testing is in `/src/lib/mock-data.ts`.
+Tests use Vitest + Testing Library (config in `vitest.config.mts`, example in `src/components/features/SearchBar.test.tsx`). Mock data for manual testing is in `/src/lib/mock-data.ts`. See `AGENTS.md` for a short project guide.
 
 ## Environment Variables
 
-Required in `.env.local`:
+Set in `.env.local` (template in `.env.example`):
 ```
-UNSPLASH_ACCESS_KEY=your_key_here
-GOOGLE_GENAI_API_KEY=your_key_here
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-3.8-flash   # optional, this is the default
+UNSPLASH_ACCESS_KEY=your_key_here   # optional, falls back to mock data
 ```
 
 ## Architecture Overview
@@ -40,7 +42,7 @@ TraveLens is a Next.js 16 App Router application for AI-powered travel planning.
   - `fetchById(id)` - single destination
   - `fetchRelated(location, tags)` - similar destinations (bento grid)
 
-- **`gemini.ts`**: Google Gemini 3 Flash Preview integration. Generates 3-day itineraries with strict JSON output. All responses in Spanish.
+- **`gemini.ts`**: Gemini integration via `@google/genai` (default model `gemini-3.8-flash`, overridable with `GEMINI_MODEL`). Generates 3-day itineraries with strict JSON output. All responses in Spanish.
 
 ### API Routes (`/src/app/api/`)
 

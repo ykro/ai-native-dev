@@ -10,8 +10,8 @@ Welcome to Week 2. This week we focus on **Orchestration**. You will learn how t
 *   **Premium UI Logic**: Prompting for "Masonry Grids", "Glassmorphism", and "Visual Hierarchy".
 
 ## The AI Native Toolchain
-*   **Next.js 16**: The application framework.
-*   **Gemini 3 Flash**: Selected for its <1s latency.
+*   **Next.js 16** (Node 20.9+, 22 recommended): The application framework.
+*   **Gemini 3.8 Flash** (`gemini-3.8-flash`, SDK `@google/genai`): Selected for its low latency.
 *   **Unsplash API**: Providing dynamic visual context.
 *   **Tailwind CSS v4**: For utility-first styling.
 

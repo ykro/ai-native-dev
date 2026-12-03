@@ -47,8 +47,8 @@ Execute a multi-agent collaborative workflow to develop **TraveLens**, an AI-nat
 - Ensure all calls are executed server-side (BFF) to prevent exposing the UNSPLASH_ACCESS_KEY.
 
 ## Role 4: Data Specialist (AI Integration)
-- **Service:** Implement `src/services/gemini.ts` using `@google/generative-ai`.
-  - **Model:** Use `gemini-3-flash-preview` (or latest experimental flash) for fast responses.
+- **Service:** Implement `src/services/gemini.ts` using `@google/genai`.
+  - **Model:** Use `gemini-3.8-flash` (read from `process.env.GEMINI_MODEL`, with that as the default) for fast responses.
   - **Function:** `generateTravelPlan(destination, context)` returning a **Structured JSON** object (Intro, Days, HiddenGem, LocalFood).
 - **Backend:** Create a BFF route `src/app/api/ai-plan/route.ts` (POST) to proxy requests securely.
 - **Frontend Interaction:**

@@ -7,7 +7,7 @@ TraveLens is an AI-powered travel planning application built with Next.js 16. It
 ## Features
 
 - **Visual Discovery**: High-quality imagery from Unsplash with a masonry grid layout.
-- **AI Travel Plans**: Integration with Google Gemini (`gemini-3-flash-preview`) to generate 3-day itineraries, hidden gems, and local food recommendations.
+- **AI Travel Plans**: Integration with Google Gemini (`gemini-3.8-flash`) to generate 3-day itineraries, hidden gems, and local food recommendations.
 - **Modern UI/UX**: Built with `shadcn/ui` and Tailwind CSS v4, featuring glassmorphism and smooth transitions.
 - **Native Sharing**: Uses the Web Share API to easily share travel plans.
 
@@ -18,7 +18,7 @@ This project was developed simulating a collaborative team environment:
 1.  **System Architect**: Established the project structure and API layers.
 2.  **Backend Developer**: Implemented the Unsplash Services and robust search logic.
 3.  **UI/UX Developer**: Designed the "Premium Travel" aesthetic, focusing on visual hierarchy and interactions.
-4.  **Data Specialist**: Integrated the Gemini 3 Flash model with strict JSON schema outputs.
+4.  **Data Specialist**: Integrated the Gemini 3.8 Flash model with strict JSON schema outputs.
 5.  **QA Engineer**: Validated flows and fixed critical bugs (Share/Similar Destinations).
 6.  **Documentation Specialist**: Created this technical documentation and architectural references.
 
@@ -38,7 +38,7 @@ TraveLens uses **Next.js API Routes** to secure keys and abstract third-party co
 graph LR
     User[Client / Browser] -- request --> NextAPI[Next.js API Routes]
     NextAPI -- "Server Call" --> Unsplash[Unsplash API]
-    NextAPI -- "Server Call" --> Gemini[Gemini 3 Flash]
+    NextAPI -- "Server Call" --> Gemini[Gemini 3.8 Flash]
     
     subgraph "Secure Server Scope"
     NextAPI
@@ -51,10 +51,10 @@ graph LR
 
 ## Tech Stack
 
-- **Framework**: Next.js 16.1.0 (App Router, Turbopack)
+- **Framework**: Next.js 16.5 (App Router, Turbopack)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4, shadcn/ui (Radix Primitives)
-- **AI Model**: Google Gemini 3 Flash Preview
+- **AI Model**: Google Gemini 3.8 Flash (`@google/genai`)
 - **Data**: Unsplash API
 - **Icons**: Lucide React
 
@@ -62,15 +62,16 @@ graph LR
 
 ### Prerequisites
 
-- Node.js 18+
-- Unsplash Developer Access Key
-- Google Cloud Gemini API Key
+- Node.js 20.9 or newer (22 recommended; `nvm use` reads `.nvmrc`)
+- Gemini API Key (required for AI plans)
+- Unsplash Developer Access Key (optional; without it the app uses mock destinations)
 
 ### Installation
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/travelens.git
+   git clone https://github.com/ykro/ai-native-dev.git
+   cd ai-native-dev/2026/week2/travelensapp
    ```
 
 2. Install dependencies:
@@ -80,8 +81,9 @@ graph LR
 
 3. Create a `.env.local` file:
    ```env
+   GEMINI_API_KEY=your_key_here
+   GEMINI_MODEL=gemini-3.8-flash
    UNSPLASH_ACCESS_KEY=your_key_here
-   GOOGLE_GENAI_API_KEY=your_key_here
    ```
 
 4. Run the development server:
@@ -89,6 +91,12 @@ graph LR
    npm run dev
    ```
 
-   Visit `http://localhost:3000` to usage.
+   Visit `http://localhost:3000`.
+
+5. Run the tests and the production build:
+   ```bash
+   npm test
+   npm run build
+   ```
 
 ![AI Detail Demo](./assets/detail_demo.webp)
