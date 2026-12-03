@@ -25,17 +25,17 @@ En la Unidad 1 los videos mencionan la generación que existía al grabar el cur
 | :--- | :--- | :--- |
 | **Gemini 3.8 Flash** (`gemini-3.8-flash`) | Baja latencia, salida JSON estructurada confiable y excelente relación costo/velocidad. | Llamadas en tiempo real dentro de tus apps (`TraveLens`, `TraderPulse`, generación masiva de datos en `PawsMatch`). |
 | **Nano Banana 2.1** (`gemini-nano-banana-2.1`) | Generación y edición de imagen nativa de alta fidelidad. | Activos visuales bajo demanda en `Rent-My-Gear` (`imageService.ts`) y prototipos con contenido visual. |
-| **Neon** (Gemini 4 Neon) | Modelo multimodal de frontera para desarrollo agéntico, planificación de múltiples archivos y contexto extenso. | Refactorizaciones entre módulos, revisión arquitectónica y diseño de planes antes de tocar código. |
-| **Argon** | Variante orientada a razonamiento profundo y verificación rigurosa sobre código complejo o especificaciones largas. | Depuración de bugs difíciles, diseño de suites de pruebas (Unidad 3) y auditoría de contratos backend/frontend. |
-| **Carbon** | Perfil equilibrado para ejecución diaria de tareas de ingeniería con buena velocidad y precisión sostenida. | Implementación iterativa de componentes, endpoints y correcciones durante el SDLC (Unidad 2). |
-| **Hydrogen** | Modelo ligero de respuesta muy rápida y bajo costo por token. | Tareas repetitivas de alto volumen: clasificación, extracción de campos, autocompletado y scripts auxiliares. |
-| **Opus 5.5** (Claude) | Modelo de frontera para arquitectura, razonamiento largo en código y sesiones complejas de terminal. | Sesiones largas en Claude Code para diseñar sistemas, escribir specs y revisar PRs críticos. |
-| **Sol 6.2** | Generación reciente orientada a ejecución de código, herramientas y seguimiento estricto de instrucciones. | Flujos agénticos con múltiples herramientas, generación de pruebas y automatización de despliegues (Unidad 4). |
+| **Gemini 4 Neon** | Modelo multimodal de frontera para desarrollo agéntico, planificación de múltiples archivos y contexto extenso. | Refactorizaciones entre módulos, revisión arquitectónica y diseño de planes antes de tocar código. |
+| **Gemini 4 Argon** | Variante orientada a razonamiento profundo y verificación rigurosa sobre código complejo o especificaciones largas. | Depuración de bugs difíciles, diseño de suites de pruebas (Unidad 3) y auditoría de contratos backend/frontend. |
+| **Gemini 4 Carbon** | Perfil equilibrado para ejecución diaria de tareas de ingeniería con buena velocidad y precisión sostenida. | Implementación iterativa de componentes, endpoints y correcciones durante el SDLC (Unidad 2). |
+| **Gemini 4 Hydrogen** | Modelo ligero de respuesta muy rápida y bajo costo por token. | Tareas repetitivas de alto volumen: clasificación, extracción de campos, autocompletado y scripts auxiliares. |
+| **Claude Opus 5.5** | Modelo de frontera para arquitectura, razonamiento largo en código y sesiones complejas de terminal. | Sesiones largas en Claude Code para diseñar sistemas, escribir specs y revisar PRs críticos. |
+| **GPT-6.2 Sol** | Generación reciente orientada a ejecución de código, herramientas y seguimiento estricto de instrucciones. | Flujos agénticos con múltiples herramientas, generación de pruebas y automatización de despliegues (Unidad 4). |
 
 ### Regla práctica para no quedar atado a un modelo
 1. **Nunca fijes el nombre del modelo en cinco archivos distintos.** Léelo siempre desde una variable de entorno (`GEMINI_MODEL`, `GEMINI_IMAGE_MODEL`) con un valor por defecto claro.
-2. **Separa el *Engine* del *Harness*.** El modelo razona; tu repositorio, tus tests y tu `AGENTS.md` verifican. Si cambias de `Carbon` a `Neon`, de `Claude Opus 5.5` a `GPT-6.2 Sol` o de `Hydrogen` a `gemini-3.8-flash`, tus pruebas deben seguir siendo el juez.
-3. **Usa el modelo adecuado para cada etapa:** modelos ligeros (`Hydrogen`, `gemini-3.8-flash`) dentro de la aplicación en producción; modelos de razonamiento (`Neon`, `Argon`, `Claude Opus 5.5`, `GPT-6.2 Sol`) en tu entorno de desarrollo para planear, implementar y verificar.
+2. **Separa el *Engine* del *Harness*.** El modelo razona; tu repositorio, tus tests y tu `AGENTS.md` verifican. Si cambias de `Gemini 4 Carbon` a `Gemini 4 Neon`, de `Claude Opus 5.5` a `GPT-6.2 Sol` o de `Gemini 4 Hydrogen` a `gemini-3.8-flash`, tus pruebas deben seguir siendo el juez.
+3. **Usa el modelo adecuado para cada etapa:** modelos ligeros (`Gemini 4 Hydrogen`, `gemini-3.8-flash`) dentro de la aplicación en producción; modelos de razonamiento (`Gemini 4 Neon`, `Gemini 4 Argon`, `Claude Opus 5.5`, `GPT-6.2 Sol`) en tu entorno de desarrollo para planear, implementar y verificar.
 
 ---
 

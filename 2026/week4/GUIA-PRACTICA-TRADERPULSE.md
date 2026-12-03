@@ -47,4 +47,4 @@ El repositorio ya trae `GET /api/v1/gamification/status` y el componente `Gamifi
 
 ## 4. Práctica adicional recomendada
 1. Define un contrato compartido entre FastAPI (Pydantic) y Next.js (TypeScript) para el nuevo endpoint de gamificación.
-2. Usa un modelo rápido (`Hydrogen` o `gemini-3.8-flash`) para clasificar titulares de noticias financieras en tiempo real y un modelo de frontera (Gemini 4 Neon, Argon, Claude Opus 5.5 o Sol 6.2) para auditar el `Dockerfile` y las variables de entorno antes de desplegar a Cloud Run y Vercel.
+2. Usa un modelo rápido (`Gemini 4 Hydrogen` o `gemini-3.8-flash`) para clasificar titulares de noticias financieras en tiempo real y un modelo de frontera (Gemini 4 Neon, Gemini 4 Argon, Claude Opus 5.5 o GPT-6.2 Sol) para auditar el `Dockerfile` y las variables de entorno antes de desplegar a Cloud Run y Vercel.

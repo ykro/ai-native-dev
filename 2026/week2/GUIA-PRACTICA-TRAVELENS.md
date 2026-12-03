@@ -29,4 +29,4 @@ Si no configuras `UNSPLASH_ACCESS_KEY`, el buscador usa los destinos de respaldo
 ## 4. Práctica adicional recomendada
 1. Compara `src/services/gemini.ts` antes y después de migrar a `@google/genai`.
 2. Lee `AGENTS.md` en la raíz de `travelensapp/`: resume la estructura y los comandos del proyecto, y es lo que un agente lee antes de tocar el código.
-3. Usa un agente (`Carbon`, `Neon`, `Opus 5.5` o `Sol 6.2`) con el flujo **Draft → Review → Refine** para agregar validación con Zod (instálalo con `npm install zod`) a la respuesta JSON de `TravelPlan` antes de devolverla al cliente.
+3. Usa un agente (`Gemini 4 Carbon`, `Gemini 4 Neon`, `Claude Opus 5.5` o `GPT-6.2 Sol`) con el flujo **Draft → Review → Refine** para agregar validación con Zod (instálalo con `npm install zod`) a la respuesta JSON de `TravelPlan` antes de devolverla al cliente.

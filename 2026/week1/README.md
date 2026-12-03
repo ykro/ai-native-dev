@@ -5,7 +5,7 @@ Welcome to the first week of the **AI Native Dev** course. This week focuses on 
 ## Topics Covered
 
 *   **Terminology**: LLM Internals (Tokens, Context Window), Transformer Architecture, and Key Concepts (Hallucinations, Stochasticity).
-*   **Models**: Gemini 3.8 Flash for apps; Gemini 4 Neon/Carbon, Claude Opus 5.5 and GPT-6.2 Sol for coding agents.
+*   **Models**: Gemini 3.8 Flash for apps; Gemini 4 Neon, Gemini 4 Carbon, Claude Opus 5.5 and GPT-6.2 Sol for coding agents.
 *   **Prompt Engineering**: Moving from basic Zero-Shot to advanced ReAct loops and Chain-of-Thought.
 
 ## The AI Native Toolchain

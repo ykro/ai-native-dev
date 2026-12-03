@@ -527,10 +527,10 @@ The **Context Window** is the model's working memory (input + output). Choosing 
 
 | Tier | Models (Q4 2026) | Best Use Case |
 | :--- | :--- | :--- |
-| **App · Fast / JSON** | **Gemini 3.8 Flash**, **Hydrogen** | Real-time apps, structured output, high volume |
+| **App · Fast / JSON** | **Gemini 3.8 Flash**, **Gemini 4 Hydrogen** | Real-time apps, structured output, high volume |
 | **Native Image** | **Nano Banana 2.1** (`gemini-nano-banana-2.1`) | On-demand visual generation & editing |
 | **Daily Coding** | **Gemini 4 Carbon**, **GPT-6.2 Sol** | Iterative SDLC, tool calling, ops & tests |
-| **Frontier Reasoning** | **Gemini 4 Neon**, **Argon**, **Claude Opus 5.5** | Multi-file architecture, deep debugging, audits |
+| **Frontier Reasoning** | **Gemini 4 Neon**, **Gemini 4 Argon**, **Claude Opus 5.5** | Multi-file architecture, deep debugging, audits |
 
 <div class="update-box"><strong>UPDATE · Q4 2026:</strong> Los videos mencionan Gemini 3 Pro, Opus 4.5 y GPT-5.2. El principio sigue igual: usa modelos rápidos dentro de tu app y modelos de frontera en tu agente.</div>
 
@@ -932,14 +932,14 @@ export const fetchRandomPetProfile = async (): Promise<PetProfile> => {
 **Visual Guides to LLMs**
 - [The Illustrated Transformer (Jay Alammar)](https://jalammar.github.io/illustrated-transformer/) - The classic visual guide to Attention.
 - [The Illustrated GPT-2 (Jay Alammar)](https://jalammar.github.io/illustrated-gpt2/) - How GPT models actually generate text.
-- [Transformers Explained Visually (Towards Data Science)](https://towardsdatascience.com/transformers-explained-visually-part-1-overview-of-functionality-95a6dd96045b)
+- [Transformers Explained Visually (Ketan Doshi)](https://ketanhdoshi.github.io/Transformers-Overview/)
 
 **Prompt Engineering & Agents**
 - [Chain-of-Thought Prompting Elicits Reasoning (Paper)](https://arxiv.org/abs/2201.11903) - The original Google Research paper.
 - [ReAct: Synergizing Reasoning and Acting (Paper)](https://react-lm.github.io/) - The foundation of Agentic AI.
 - [Building LLM Applications for Production (Chip Huyen)](https://huyenchip.com/2023/04/11/llm-engineering.html)
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Guía maestra de SDKs y modelos recientes (Gemini 4 Neon, Argon, Gemini 4 Carbon, Hydrogen, Claude Opus 5.5, GPT-6.2 Sol): <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/ACTUALIZACION-MODELOS-Y-CODIGO.md">ACTUALIZACION-MODELOS-Y-CODIGO.md</a>.</div>
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Guía maestra de SDKs y modelos recientes (Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, Claude Opus 5.5, GPT-6.2 Sol): <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/ACTUALIZACION-MODELOS-Y-CODIGO.md">ACTUALIZACION-MODELOS-Y-CODIGO.md</a>.</div>
 
 ---
 

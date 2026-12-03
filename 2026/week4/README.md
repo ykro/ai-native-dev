@@ -62,6 +62,6 @@ Contains the **Course Materials**.
 *   [Vercel Deployment Guide](https://vercel.com/docs/deployments/overview)
 
 ### Future of Dev
-*   [The End of Programming (Matt Welsh)](https://cacm.acm.org/magazines/2023/1/267976-the-end-of-programming/fulltext)
+*   [The End of Programming (Matt Welsh)](https://cacm.acm.org/opinion/the-end-of-programming/)
 *   [Software 2.0 (Andrej Karpathy)](https://karpathy.medium.com/software-2-0-a64152b37c35)
 *   [Jevons Paradox in AI](https://en.wikipedia.org/wiki/Jevons_paradox)

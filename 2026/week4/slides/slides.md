@@ -835,7 +835,7 @@ Every feature you add that uses AI increases the **Marginal Cost** per user.
 **In TraderPulse**:
 We use **Flash** because "Real-time" sentiment requires speed. We accept slightly less nuance for significantly faster updates.
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Usa <strong>Gemini 3.8 Flash</strong> o <strong>Hydrogen</strong> para inferencia rápida dentro de la app, y <strong>Gemini 4 Neon, Argon, Carbon, Claude Opus 5.5 o Sol 6.2</strong> en tu entorno de desarrollo para diseño, pruebas y ops. <strong>Gemini 3.8 Flash</strong> tiene niveles de <em>thinking</em> ajustables: el trade-off entre latencia y razonamiento se ajusta dentro del mismo modelo.</div>
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Usa <strong>Gemini 3.8 Flash</strong> o <strong>Gemini 4 Hydrogen</strong> para inferencia rápida dentro de la app, y <strong>Gemini 4 Neon, Gemini 4 Argon, Gemini 4 Carbon, Claude Opus 5.5 o GPT-6.2 Sol</strong> en tu entorno de desarrollo para diseño, pruebas y ops. <strong>Gemini 3.8 Flash</strong> tiene niveles de <em>thinking</em> ajustables: el trade-off entre latencia y razonamiento se ajusta dentro del mismo modelo.</div>
 
 ---
 
@@ -936,7 +936,7 @@ async def analyze_sentiment(symbol: str, market_data: dict):
 
 # Resources: The Future
 
-*   **[The End of Programming (Matt Welsh)](https://cacm.acm.org/magazines/2023/1/267976-the-end-of-programming/fulltext)** - Controversial but essential reading.
+*   **[The End of Programming (Matt Welsh)](https://cacm.acm.org/opinion/the-end-of-programming/)** - Controversial but essential reading.
 *   **[Code as Commodity (Chris Messina)](https://medium.com/chris-messina/code-as-commodity-b9b7492dc4eb)** - The rise of the Mixologist, Producer, and Architect.
 *   **[Jevons Paradox in AI](https://en.wikipedia.org/wiki/Jevons_paradox)** - Why AI won't reduce the demand for code, but explode it.
 *   **[Software 2.0 (Andrej Karpathy)](https://karpathy.medium.com/software-2-0-a64152b37c35)** - The shift from explicit code to learned weights.
