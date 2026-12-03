@@ -5,3 +5,4 @@ __pycache__/
 .pytest_cache/
 .demo_snapshots/
 .claude/
+!07-skills-y-headless/pawsmatch/.claude/
