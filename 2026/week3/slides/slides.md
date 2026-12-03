@@ -183,6 +183,13 @@ style: |
     background: #FAF9F6;
   }
 
+  /* Legible syntax colors on the dark code background */
+  pre code .hljs-string, pre code .hljs-regexp { color: #86EFAC; }
+  pre code .hljs-keyword, pre code .hljs-built_in { color: #FCA5A5; }
+  pre code .hljs-literal, pre code .hljs-number, pre code .hljs-attr { color: #7DD3FC; }
+  pre code .hljs-title, pre code .hljs-class .hljs-title, pre code .hljs-function .hljs-title { color: #D8B4FE; }
+  pre code .hljs-comment { color: #9CA3AF; }
+
   img {
     border-radius: 14px;
     box-shadow: 0 14px 34px rgba(20, 24, 32, 0.14);
@@ -380,6 +387,11 @@ An Agent can analyze the *Logic*, the *State*, and the *Semantics* simultaneousl
 
 ---
 
+<style scoped>
+table { font-size: 28px; }
+th, td { padding: 16px 20px; }
+</style>
+
 # Traditional vs AI-Native Debugging
 
 | Feature | Traditional Debugging | AI-Native Debugging |
@@ -406,10 +418,11 @@ We don't just dump the error. We use a **Loop**:
 
 To learn, we first break things. We ask the AI to **inject** subtle bugs.
 
-> **Prompt**: "Modify the current codebase of **Rent my Gear** to introduce the following three subtle bugs for educational purposes:
+> **Prompt**: "Modify the current codebase of **Rent my Gear** to introduce the following four subtle bugs for educational purposes:
 > 1. **Logic Error:** In `src/lib/date-utils.ts`, modify the price calculation so it misses the final day (off-by-one).
 > 2. **Validation Error:** In Zod schema, reject rentals > 7 days.
-> 3. **State Error:** Make 'Confirmar' button stick in 'loading' state."
+> 3. **State Error:** Make 'Confirmar' button stick in 'loading' state.
+> 4. **Hydration Error:** Use `Math.random()` in the initial state of `HeroCarousel.tsx`."
 
 ---
 
@@ -446,7 +459,7 @@ Now we switch roles. We are the Senior Dev guiding the Agent to fix it.
 
 Some bugs are subtle, like Hydration Mismatches in Next.js.
 
-> **Prompt**: The UI 'flickers' or shows different content than the server-rendered HTML. Why does this happens? Investigate components that render dynamic content on the home page.
+> **Prompt**: The UI 'flickers' or shows different content than the server-rendered HTML. Why does this happen? Investigate components that render dynamic content on the home page.
 
 ---
 
@@ -492,7 +505,7 @@ We design the *scope*.
 
 # Example: Deep Verification
 
- The AI generates exhaustive test cases, including edge cases like Leap Years.
+ The AI generates exhaustive test cases, including edge cases like leap years.
 
 ```typescript
 // Generated: src/lib/date-utils.test.ts
@@ -513,7 +526,8 @@ describe("calculateRentalDays", () => {
 Testing React Components requires mocking context and API.
 
 ```typescript
-// Generated: mocks/handlers.ts
+// Example with msw (not installed in this repo; its tests mock fetch with vi.fn)
+// mocks/handlers.ts
 import { http, HttpResponse } from 'msw'
 
 export const handlers = [
@@ -538,7 +552,7 @@ Example: What happens when 3rd party APIs fail?
 
 ---
 
-# Test Driven Development (TDD)
+# Test-Driven Development (TDD)
 
 **The Concept**
 Reverse the workflow. Write the *Requirement* as a *Test* before you write the *Code*.
@@ -594,7 +608,7 @@ We treat tests as the executable specification (the judge) before writing implem
 
 AI turns Testing from a "chore" into a "spec".
 
-*   **Workflow**: Write Code -> Prompt for Tests -> Fix Code based on Test Failures.
+*   **Workflow**: Write the spec -> Prompt for failing tests (Red) -> Implement until they pass (Green).
 *   **Benefit**: You get a robust safety net for free.
 
 ---
@@ -607,8 +621,8 @@ AI turns Testing from a "chore" into a "spec".
 
 # The "Bus Factor"
 
-**Bus Factor**: The number of team members that can "suddenly dissapear" before the project stalls.
-*   **Low Factor (1)**: Only ONE person know how the build works.
+**Bus Factor**: The number of team members that can "suddenly disappear" before the project stalls.
+*   **Low Factor (1)**: Only ONE person knows how the build works.
 *   **High Factor**: Anyone can read `ONBOARDING.md` and deploy.
 
 **Documentation is the ultimate scalability tool.**
@@ -672,6 +686,8 @@ On-demand image generation with Cloud Storage caching.
 </svg>
 </div>
 
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> <code>imageService.ts</code> ahora llama a <code>client.models.generateContent</code> de <code>@google/genai</code>, con el modelo de <code>GEMINI_IMAGE_MODEL</code> (por defecto <code>gemini-nano-banana-2.1</code>). Luego sube el resultado con <code>uploadImageFromBase64</code> y guarda la URL con <code>updateGearImage</code>.</div>
+
 ---
 
 # Diagram: Service Layer Architecture
@@ -683,7 +699,7 @@ Clean separation of concerns across inventory, AI generation, and storage.
   <rect x="30" y="36" width="300" height="178" rx="14" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
   <text x="180" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#0F766E">inventoryService</text>
   <text x="54" y="112" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ getGearById(id)</text>
-  <text x="54" y="142" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ listByCategory(cat)</text>
+  <text x="54" y="142" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ getGearByCategory(id)</text>
   <text x="54" y="172" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ updateGearImage()</text>
 
   <rect x="370" y="36" width="300" height="178" rx="14" fill="#141820"/>
@@ -694,11 +710,13 @@ Clean separation of concerns across inventory, AI generation, and storage.
 
   <rect x="710" y="36" width="300" height="178" rx="14" fill="#F8F7F4" stroke="#D4D0C7" stroke-width="2"/>
   <text x="860" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#141820">storageService</text>
-  <text x="734" y="112" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ uploadImageBase64()</text>
-  <text x="734" y="142" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ getPublicUrl(key)</text>
-  <text x="734" y="172" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ validateEnv(Zod)</text>
+  <text x="734" y="112" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ uploadImageFromBase64()</text>
+  <text x="734" y="142" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ getPublicUrl(filename)</text>
+  <text x="734" y="172" font-size="16" font-family="JetBrains Mono, monospace" fill="#3F4451">+ deleteImage(filename)</text>
 </svg>
 </div>
+
+Env validation with Zod lives apart, in `validateEnv()` inside `src/config/env.ts` (exposed through `getEnv()`).
 
 ---
 
@@ -803,6 +821,8 @@ Hybrid strategy combining Server API routes, `@google/genai`, and Cloud Storage.
 </svg>
 </div>
 
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> El endpoint <code>GET /api/generate-image?id=...</code> redirige a <code>imageURL</code> si ya existe (cache hit). Si no existe, llama a <code>getOrGenerateImage</code>: genera con <code>@google/genai</code>, sube a GCS y actualiza el inventario. Cambiaron el SDK y el modelo; el flujo es el mismo.</div>
+
 ---
 
 <!-- _class: lead -->
@@ -814,12 +834,13 @@ Hybrid strategy combining Server API routes, `@google/genai`, and Cloud Storage.
 
 # The Challenge: "Smart Insurance"
 
-**Context**: Users are damaging premium gears. We need an optional "Damage Protection" add-on.
+**Context**: Users are damaging premium gear. We need an optional "Damage Protection" add-on.
 
 **The Task**:
 Implement a **Dynamic Insurance** feature that calculates a fee based on the category:
-*   **Photography/Video**: 20% of daily rate (High Risk).
-*   **All other categories**: 10% of daily rate.
+*   **Photography/Video** (`fotografia-video`): 20% of the rental subtotal (High Risk).
+*   **All other categories**: 10% of the rental subtotal.
+*   The user can turn it on or off in the rental flow.
 
 **The Constraint**:
 You must use **AI-Driven TDD**. You cannot write the implementation until the AI has generated a failing test suite.
@@ -828,14 +849,28 @@ You must use **AI-Driven TDD**. You cannot write the implementation until the AI
 
 <div class="update-badge">UPDATE</div>
 
+# Already in the Repo vs. What You Build
+
+The repo ships a reference solution. Try the challenge first; compare after.
+
+*   **`mcp_server.py`**: example MCP server with `cotizar_reserva` (20 % photo/video, 10 % others, 1 to 30 days) and `auditar_catalogo`. Both default to `dry_run=True`. Run `python3 mcp_server.py --self-test`.
+*   **`hooks/pre_commit_check.py`**: checks the business rules in the code (inclusive days, insurance rate, 30-day limit, `dry_run`), runs the MCP self-test, and with `--with-vitest` runs `npm run test:run`.
+*   **You build** the TypeScript logic with TDD, the on/off switch in `RentalFlow`, and the price breakdown that updates with it.
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> El servidor MCP y el hook son ejemplos en Python de la misma regla. No reemplazan tu lógica en TypeScript ni tu UI. Para ver el hook en acción: <code>python3 hooks/pre_commit_check.py</code>.</div>
+
+---
+
+<div class="update-badge">UPDATE</div>
+
 # Definition of Done
 
-- [ ] **100% Base Coverage**: Ensure existing demo app tests pass with 100% coverage.
-- [ ] **Feature TDD**: Implement "Smart Insurance" maintaining 100% coverage.
+- [ ] **Existing tests stay green**: `npm run test:run` passes (the starter repo has 61 tests).
+- [ ] **Feature TDD**: Implement "Smart Insurance" with failing tests first, reaching 100% coverage on the code you add or change.
 - [ ] **Documentation**: Update `docs/DIAGRAMS.md`, `docs/ONBOARDING.md`, and `README.md`.
-- [ ] **Verification**: Submit proof of 100% coverage from `npm run test:coverage`.
+- [ ] **Verification**: Submit the `npm run test:coverage` output. The starter repo reports about 19% overall; 100% is your goal for the feature, not the starting point.
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Valida siempre con <code>npm run test:run && npm run build</code>. Checklist completo en <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/week3/GUIA-PRACTICA-RENT-MY-GEAR.md">2026/week3/GUIA-PRACTICA-RENT-MY-GEAR.md</a>.</div>
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Valida siempre con <code>npm run test:run && npm run build</code>. <code>npm run test:coverage</code> necesita <code>@vitest/coverage-v8</code>, que ya está en <code>devDependencies</code>. Checklist completo en <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/week3/GUIA-PRACTICA-RENT-MY-GEAR.md">2026/week3/GUIA-PRACTICA-RENT-MY-GEAR.md</a>.</div>
 
 ---
 
@@ -847,10 +882,10 @@ You must use **AI-Driven TDD**. You cannot write the implementation until the AI
 
 # Resources: Debugging & Agents
 
-*   **[The Debugging Decay Index (2025)](https://arxiv.org/abs/2405.08775)** - Why AI struggles with long debugging sessions.
-*   **[Debugging with LLMs: A Benchmark (DebugEval)](https://arxiv.org/abs/2401.04620)** - Research on how LLMs perform on Python/C++ bugs.
-*   **[Systematic Debugging with AI Agents](https://engineering.atspotify.com/2023/12/how-we-use-ai-for-debugging-at-spotify/)** - Real-world patterns from Spotify usage.
-*   **[The Art of Error Injection](https://microsoft.github.io/code-with-engineering-playbook/automated-testing/error-injection/)** - Microsoft Engineering Playbook on learning through breakage.
+*   **[The Debugging Decay Index: Rethinking Debugging Strategies for Code LLMs (2025)](https://arxiv.org/abs/2506.18403)** - Why AI struggles with long debugging sessions.
+*   **[COAST, with the DebugEval benchmark](https://arxiv.org/abs/2408.05006)** - Benchmark of how LLMs debug Python, C++ and Java code.
+*   **[A debugging manifesto](https://jvns.ca/blog/2022/12/08/a-debugging-manifesto/)** - Julia Evans on habits for systematic debugging.
+*   **[Fault Injection Testing](https://microsoft.github.io/code-with-engineering-playbook/automated-testing/fault-injection-testing/)** - Microsoft Engineering Playbook on learning through breakage.
 *   **[Prompt Engineering for Debugging](https://www.promptingguide.ai/applications/coding)** - Techniques to force "Reasoning Trace" before "Code Fix".
 
 ---
@@ -859,18 +894,20 @@ You must use **AI-Driven TDD**. You cannot write the implementation until the AI
 
 # Resources: Testing Strategy
 
-*   **[Rethinking Test Efficiency with AI](https://martinfowler.com/articles/2023-test-automation-ai.html)** - Martin Fowler's blog on effective AI testing.
+*   **[Exploring Generative AI](https://martinfowler.com/articles/exploring-gen-ai.html)** - Martin Fowler's series on using generative AI in software work.
 *   **[React Testing Library: Common Mistakes](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)** - Kent C. Dodds (Creator) on what NOT to do.
-*   **[Vitest vs Jest: A Performance Comparison](https://vitest.dev/guide/comparison.html)** - Why we chose Vitest for the modern stack.
-*   **[The V-Model in the Age of AI](https://towardsdatascience.com/the-v-model-for-ai-projects-9f892551525d)** - Adapting traditional verification models to generative AI.
+*   **[Comparisons with Other Test Runners (Vitest)](https://vitest.dev/guide/comparisons)** - Why we chose Vitest for the modern stack.
+*   **[The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)** - Martin Fowler on how many unit, integration and UI tests to write.
 *   **[Guía práctica actualizada · Rent-My-Gear (TDD + Nano Banana 2.1)](https://github.com/ykro/ai-native-dev/blob/main/2026/week3/GUIA-PRACTICA-RENT-MY-GEAR.md)**
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Reemplazamos enlaces rotos o de otro tema (paper de Debugging Decay Index, DebugEval, Spotify, error injection, Fowler, comparación de Vitest) por fuentes verificadas el 3-dic-2026.</div>
 
 ---
 
 # Resources: Documentation & Knowledge
 
 *   **[Docs as Code: A Comprehensive Guide](https://www.writethedocs.org/guide/docs-as-code/)** - The industry standard philosophy we follow.
-*   **[The "Bus Factor" and Technical Debt](https://understandlegacycode.com/blog/what-is-the-bus-factor/)** - Why documentation is an asset, not a chore.
+*   **[Bus factor (Wikipedia)](https://en.wikipedia.org/wiki/Bus_factor)** - Why documentation is an asset, not a chore.
 *   **[Mermaid.js for Developers](https://mermaid.js.org/intro/getting-started.html)** - Visualizing code without leaving Markdown.
-*   **[Technical Debt Records (TDRs)](https://18f.gsa.gov/2015/10/05/managing-technical-debt/)** - 18F's approach to documenting decisions and compromises.
+*   **[Technical Debt](https://martinfowler.com/bliki/TechnicalDebt.html)** - Martin Fowler on why undocumented shortcuts cost more later.
 *   **[Google's Style Guide for Developer Documentation](https://developers.google.com/style)** - Gold standard for writing clear technical guides.

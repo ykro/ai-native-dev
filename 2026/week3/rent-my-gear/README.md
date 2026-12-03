@@ -20,7 +20,7 @@ Rent my Gear is a web application built with Next.js 16+ that allows users to ex
 - **Framework**: Next.js 16+ (App Router)
 - **Styling**: Tailwind CSS + shadcn/ui
 - **Validation**: Zod
-- **AI**: Google Generative AI (Nano Banana / Gemini)
+- **AI**: `@google/genai` SDK (Nano Banana / Gemini)
 - **Storage**: Google Cloud Storage
 - **Utilities**: date-fns
 
@@ -59,12 +59,15 @@ GOOGLE_APPLICATION_CREDENTIALS=.gcp/service-account.json
 
 # Nano Banana (Gemini) API
 NANO_BANANA_API_KEY=your-api-key
+GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1
 
 # Unsplash (scripts only)
 UNSPLASH_ACCESS_KEY=your-unsplash-key
 ```
 
 ### 2. Installation
+
+Requires Node.js 20.9 or newer (22 recommended).
 
 ```bash
 npm install
@@ -118,7 +121,7 @@ npm run dev
 
 1. **Selection**: View equipment details and specifications
 2. **Configuration**: Select date range with validation
-3. **Summary**: View price breakdown (daily rate × days)
+3. **Summary**: View price breakdown (daily rate × days, plus the category insurance fee)
 4. **Confirmation**: Confirm rental and receive confirmation number
 
 ## API Routes
@@ -167,6 +170,20 @@ Configures the GCS bucket with public access and runs a smoke test.
 uv run setup_gcs.py
 ```
 
+## Reference solution: Smart Insurance (week 3 challenge)
+
+This repo ships with a reference solution already in place. Do not copy it before you try the challenge on your own:
+
+| Piece | Where | Status in this repo |
+|-------|-------|---------------------|
+| Example MCP server (`cotizar_reserva`, `auditar_catalogo`, 20 % photo/video and 10 % other categories) | `mcp_server.py` | Exists. Run `python3 mcp_server.py --self-test`. |
+| Pre-commit check script | `hooks/pre_commit_check.py` | Exists. Run `python3 hooks/pre_commit_check.py`. |
+| Insurance logic in TypeScript | `getInsuranceRateForCategory`, `calculateInsuranceFee` in `src/lib/date-utils.ts` | Reference version, always applied. |
+| Insurance line in the price breakdown | `RentalFlow/PriceSummary.tsx` | Reference version. |
+| Opt-in switch to turn insurance on or off | `RentalFlow` | Not in this repo. You build it. |
+
+What you build in your own app: the TypeScript logic written with TDD (failing tests first), the on/off switch in `RentalFlow`, and the price breakdown that updates when the user toggles it. The MCP server is an example of the same rule in Python; it does not replace your work.
+
 ## Development
 
 ```bash
@@ -178,6 +195,17 @@ npm run build
 
 # Lint
 npm run lint
+```
+
+### Demo reset script
+
+`demo_reset.py` swaps six files between two saved states. `.demo_snapshots/` is in `.gitignore`, so a fresh clone does not have it: the first run saves the current files (the solved state) as `solved`.
+
+```bash
+uv run demo_reset.py --status             # runs hooks/pre_commit_check.py
+uv run demo_reset.py --snapshot broken    # saves the current files as the "broken" state
+uv run demo_reset.py --broken             # restores "broken" (needs the step above)
+uv run demo_reset.py --solved             # restores "solved"
 ```
 
 ## Testing
@@ -195,13 +223,16 @@ npm run test
 npm run test:coverage
 ```
 
-### Test Coverage
+### Test Results
 
-| Category | Tests | Pass Rate |
-|----------|-------|-----------|
-| Unit Tests (date-utils) | 32 | 90.6% |
-| Integration Tests (RentalFlow) | 15 | 53.3% |
-| Edge Cases (imageService) | 10 | 100% |
+| Category | Tests | Passing |
+|----------|-------|---------|
+| Unit Tests (date-utils, includes Smart Insurance) | 36 | 36 |
+| Integration Tests (RentalFlow) | 15 | 15 |
+| Edge Cases (imageService) | 10 | 10 |
+| **Total** | **61** | **61** |
+
+Real coverage from `npm run test:coverage` is about 19 % of statements across `src/` (`src/lib/date-utils.ts`: 88.6 %). The 100 % coverage goal of the week 3 challenge applies to your own code, not to this starting repo.
 
 For detailed test documentation, see [docs/TESTING.md](docs/TESTING.md).
 

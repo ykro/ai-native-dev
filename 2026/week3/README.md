@@ -27,7 +27,7 @@ Welcome to Week 3. This week we focus on **Reliability**. You will learn how to 
 
 ### `rent-my-gear/`
 The Next.js Application source code.
-*   **Stack**: Next.js 16, Tailwind, Shadcn.
+*   **Stack**: Next.js 16, Tailwind, Shadcn. Requires Node.js 20.9+ (22 recommended).
 *   **Docs**: See `docs/` folder for Architecture and Diagrams.
 
 ### `prompts/`
@@ -40,31 +40,39 @@ Contains the **Course Materials**.
 
 ## The Challenge: Feature Expansion (TDD)
 
-**Objective**: Add a new "Smart Insurance" feature to the application using Strict AI-Driven TDD.
+**Objective**: Add an optional "Smart Insurance" feature to the application using Strict AI-Driven TDD.
 
 **Context**: Users are breaking equipment. We need an optional protection plan.
-*   **Photography**: 20% fee.
-*   **Others**: 10% fee.
+*   **Photography** (`fotografia-video`): 20% fee on the rental subtotal.
+*   **Others**: 10% fee on the rental subtotal.
+
+**What already exists in `rent-my-gear/`** (a reference solution; try the challenge first and compare after):
+*   `mcp_server.py`: example MCP server with `cotizar_reserva` and `auditar_catalogo` that already applies the 20% / 10% rule in Python. Run `python3 mcp_server.py --self-test`.
+*   `hooks/pre_commit_check.py`: script that checks the business rules and runs the MCP self-test. Run `python3 hooks/pre_commit_check.py`.
+*   `getInsuranceRateForCategory` and `calculateInsuranceFee` in `src/lib/date-utils.ts`, and the insurance line in `PriceSummary.tsx`. They always apply the fee.
+
+**What you build in your app**: the TypeScript logic written with TDD (failing tests first), the on/off switch in `RentalFlow`, and the price breakdown that updates when the user turns insurance on or off. The MCP server does not replace any of that.
 
 **Definition of Done**:
-- [ ] **100% Base Coverage**: Ensure existing demo app tests pass with 100% coverage.
-- [ ] **Feature TDD**: Implement "Smart Insurance" maintaining 100% coverage.
+- [ ] **Existing tests stay green**: `npm run test:run` passes (the starter repo has 61 tests).
+- [ ] **Feature TDD**: Implement "Smart Insurance" with failing tests first, reaching 100% coverage on the code you add or change.
 - [ ] **Documentation**: Update `docs/DIAGRAMS.md`, `docs/ONBOARDING.md`, and `README.md`.
-- [ ] **Verification**: Submit proof of 100% coverage from `npm run test:coverage`.
+- [ ] **Verification**: Submit the output of `npm run test:coverage`. The starter repo reports about 19% overall; 100% is your goal for the feature, not the starting point.
 
 ## Resources
 
 ### Debugging & Agents
-*   [The Debugging Decay Index (2025)](https://arxiv.org/abs/2405.08775)
-*   [Debugging with LLMs (DebugEval)](https://arxiv.org/abs/2401.04620)
+*   [The Debugging Decay Index: Rethinking Debugging Strategies for Code LLMs (2025)](https://arxiv.org/abs/2506.18403)
+*   [COAST, with the DebugEval benchmark](https://arxiv.org/abs/2408.05006)
+*   [A debugging manifesto (Julia Evans)](https://jvns.ca/blog/2022/12/08/a-debugging-manifesto/)
 *   [Prompt Engineering for Debugging](https://www.promptingguide.ai/applications/coding)
 
 ### Testing Strategy
-*   [Rethinking Test Efficiency with AI (Martin Fowler)](https://martinfowler.com/articles/2023-test-automation-ai.html)
+*   [Exploring Generative AI (Martin Fowler)](https://martinfowler.com/articles/exploring-gen-ai.html)
 *   [React Testing Library: Common Mistakes](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)
-*   [TDD with GitHub Copilot](https://github.blog/2023-08-30-how-to-use-github-copilot-for-test-driven-development/)
+*   [The Practical Test Pyramid (Martin Fowler)](https://martinfowler.com/articles/practical-test-pyramid.html)
 
 ### Documentation & Knowledge
 *   [Docs as Code: A Comprehensive Guide](https://www.writethedocs.org/guide/docs-as-code/)
-*   [The "Bus Factor" and Technical Debt](https://understandlegacycode.com/blog/what-is-the-bus-factor/)
+*   [Bus factor (Wikipedia)](https://en.wikipedia.org/wiki/Bus_factor)
 *   [Google's Style Guide for Dev Docs](https://developers.google.com/style)

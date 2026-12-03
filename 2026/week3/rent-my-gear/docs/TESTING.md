@@ -6,12 +6,14 @@ This document summarizes the testing suite for the Rent my Gear rental module, i
 
 ## Test Results Summary
 
-| Test Suite | Tests | Passed | Failed | Coverage |
-|------------|-------|--------|--------|----------|
-| Unit Tests (date-utils.ts) | 32 | 29 | 3 | Core calculations |
-| Integration Tests (RentalFlow) | 15 | 8 | 7 | Component flow |
-| Edge Case Tests (imageService) | 10 | 10 | 0 | Nano Banana fallback |
-| **Total** | **57** | **47** | **10** | **82.5%** |
+| Test Suite | Tests | Passed | Failed |
+|------------|-------|--------|--------|
+| Unit Tests (`date-utils.test.ts`, incluye Smart Insurance) | 36 | 36 | 0 |
+| Integration Tests (`RentalFlow.test.tsx`) | 15 | 15 | 0 |
+| Edge Case Tests (`imageService.test.ts`) | 10 | 10 | 0 |
+| **Total** | **61** | **61** | **0** |
+
+**Cobertura real** (`npm run test:coverage`): 19.11 % de statements, 20.38 % de branches, 21.47 % de funciones y 19.4 % de líneas en todo `src/`. `src/lib/date-utils.ts` llega a 88.6 %. El 100 % del Definition of Done es la meta del reto para tu código, no el punto de partida de este repo.
 
 ## Test Categories
 
@@ -106,15 +108,10 @@ npm run test:coverage
 
 ## Known Issues
 
-### Date Formatting Tests
-3 tests fail due to timezone differences between test environment and expected values. This is a common issue in date-related tests and can be fixed by:
-- Using `vi.useFakeTimers()` consistently
-- Setting explicit timezone in test environment
+Hoy los 61 tests pasan. Estos puntos siguen pendientes:
 
-### RentalFlow Navigation Tests
-7 tests fail due to component text not matching expected values. The DateSelection component may use different heading text than expected. Fix by:
-- Updating test expectations to match actual component text
-- Using more flexible text matchers
+- **Cobertura baja fuera de `lib/`**: componentes como `GearGrid`, `HeroCarousel` o `CategoryButtons` y los servicios `inventoryService` y `storageService` no tienen tests.
+- **Zona horaria**: los tests de fechas dependen de la zona horaria si se construyen con `new Date("YYYY-MM-DD")`. `date-utils.ts` normaliza esas fechas a calendario local para evitar el desfase.
 
 ## Test Architecture
 
@@ -137,8 +134,7 @@ src/
 - `next/image`: Simplified image component
 
 ### API Mocks
-- `global.fetch`: Mocked for API calls
-- Google Generative AI: Mocked for Nano Banana tests
+- `global.fetch`: Mocked for API calls y también simula la validación de URLs de imagen en las pruebas de Nano Banana
 
 ## Recommendations
 

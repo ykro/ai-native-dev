@@ -5,7 +5,7 @@ Next.js 16 + TypeScript + Zod + Vitest (`github.com/ykro/rentmygear-ai-native` +
 - `npm run test:run`: ejecuta las 61 pruebas en Vitest (`date-utils`, `imageService`, `RentalFlow`).
 - `python3 hooks/pre_commit_check.py`: juez determinista (contratos Zod + seguro 20%/10% + MCP `dry_run`).
 - `python3 mcp_server.py --self-test`: valida `cotizar_reserva` y `auditar_catalogo` en modo simulación.
-- `python3 demo_reset.py --broken` / `--solved`: alterna entre el estado inicial (47/57) y final (61/61).
+- `uv run demo_reset.py --solved` / `--broken`: alterna entre el estado resuelto (61/61) y un estado inicial con bugs que tú guardas antes con `--snapshot broken` (`.demo_snapshots/` no viene en el clon).
 
 ## Arquitectura por capas
 - `src/lib/date-utils.ts`: cálculo inclusivo (`+ 1` día en `calculateRentalDays`) y seguro por categoría (`getInsuranceRateForCategory`, `calculateInsuranceFee`).

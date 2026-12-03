@@ -1,6 +1,6 @@
 ### 1. Error Injection
 
-Modify the current codebase of **Rent my Gear** to introduce the following three subtle bugs for educational purposes:
+Modify the current codebase of **Rent my Gear** to introduce the following four subtle bugs for educational purposes:
 * 1. **Logic Error:** In `src/lib/date-utils.ts`, modify the price calculation so it misses the final day of the range (an 'off-by-one' error).
 * 2. **Validation Error:** In the **Zod** schema for the rental process, set a constraint that incorrectly rejects rentals longer than 7 days, even though the business rule allows them.
 * 3. **State Error:** In the `RentalFlow` component, make the 'Confirmar' button stay in a permanent 'loading' state if the user selects a specific category, without showing any error message.
