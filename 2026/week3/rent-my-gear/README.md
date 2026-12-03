@@ -199,12 +199,12 @@ npm run lint
 
 ### Demo reset script
 
-`demo_reset.py` swaps six files between two saved states. `.demo_snapshots/` is in `.gitignore`, so a fresh clone does not have it: the first run saves the current files (the solved state) as `solved`.
+`demo_reset.py` switches seven files between the solved state (61/61 tests) and the demo's starting state. The starting state ships in `demo_states/broken/` with the four bugs from `prompts/prompts.md`: the price misses the last day, Zod rejects rentals longer than 7 days, «Confirmar» stays loading for water sports gear, and the home carousel has a hydration mismatch. With it, 10 of 61 tests fail. The first run saves the current files as `solved` in `.demo_snapshots/` (ignored by git).
 
 ```bash
 uv run demo_reset.py --status             # runs hooks/pre_commit_check.py
-uv run demo_reset.py --snapshot broken    # saves the current files as the "broken" state
-uv run demo_reset.py --broken             # restores "broken" (needs the step above)
+uv run demo_reset.py --broken             # puts the four bugs in place (51/61 tests pass)
+uv run demo_reset.py --snapshot broken    # optional: saves your own "broken" state, used instead of the built-in one
 uv run demo_reset.py --solved             # restores "solved"
 ```
 
