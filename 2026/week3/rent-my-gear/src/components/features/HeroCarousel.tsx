@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
-import Image from "next/image";
+import { GearImage } from "@/components/features/GearImage";
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -79,7 +79,7 @@ export function HeroCarousel({ items }: HeroCarouselProps) {
           className="w-full max-w-5xl mx-auto"
         >
           <CarouselContent className="-ml-2 md:-ml-4">
-            {items.map((item, index) => (
+            {items.map((item) => (
               <CarouselItem
                 key={item.id}
                 className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3"
@@ -87,22 +87,11 @@ export function HeroCarousel({ items }: HeroCarouselProps) {
                 <Link href={`/gear/${item.id}`}>
                   <Card className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer h-full">
                     <div className="relative aspect-[4/3] bg-neutral-100">
-                      {item.imageURL ? (
-                        <Image
-                          src={item.imageURL}
-                          alt={item.name}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          priority={index < 2}
-                        />
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <div className="text-neutral-400 text-sm">
-                            Cargando imagen...
-                          </div>
-                        </div>
-                      )}
+                      <GearImage
+                        gearId={item.id}
+                        gearName={item.name}
+                        initialImageURL={item.imageURL}
+                      />
                       <Badge
                         variant="secondary"
                         className="absolute top-3 left-3"

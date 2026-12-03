@@ -43,3 +43,5 @@ next-env.d.ts
 
 #GCP
 .gcp/
+# Images generated locally when GCS_BUCKET_NAME is not set
+/public/generated-images/

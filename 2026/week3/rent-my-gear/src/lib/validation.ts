@@ -44,7 +44,11 @@ export const gearItemSchema = z.object({
   description: z.string(),
   specs: gearSpecsSchema,
   dailyRate: z.number().positive("Daily rate must be positive"),
-  imageURL: z.string().url().nullable(),
+  // Absolute URL (GCS, Unsplash) or a local path under public/ (e.g. /generated-images/...)
+  imageURL: z
+    .string()
+    .refine((v) => v.startsWith("/") || z.string().url().safeParse(v).success, "Invalid image URL")
+    .nullable(),
 });
 
 export type GearItem = z.infer<typeof gearItemSchema>;

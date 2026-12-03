@@ -16,7 +16,13 @@ let genAI: GoogleGenAI | null = null;
 function getGenAIClient(): GoogleGenAI {
   if (genAI === null) {
     const env = getEnv();
-    genAI = new GoogleGenAI({ apiKey: env.NANO_BANANA_API_KEY });
+    genAI = env.NANO_BANANA_API_KEY
+      ? new GoogleGenAI({ apiKey: env.NANO_BANANA_API_KEY })
+      : new GoogleGenAI({
+          vertexai: true,
+          project: env.GOOGLE_CLOUD_PROJECT,
+          location: env.GOOGLE_CLOUD_LOCATION,
+        });
   }
   return genAI;
 }

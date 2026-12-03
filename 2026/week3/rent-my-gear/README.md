@@ -65,6 +65,11 @@ GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1
 UNSPLASH_ACCESS_KEY=your-unsplash-key
 ```
 
+Two shortcuts for local development:
+
+- Without `NANO_BANANA_API_KEY`, use Vertex AI with your gcloud credentials: run `gcloud auth application-default login` and set `GOOGLE_GENAI_USE_VERTEXAI=true` and `GOOGLE_CLOUD_PROJECT`.
+- Without `GCS_BUCKET_NAME`, generated images are saved in `public/generated-images/` (ignored by git) and `inventory.json` points to them.
+
 ### 2. Installation
 
 Requires Node.js 22 or newer (`@google-cloud/storage` 9 needs it).
@@ -199,7 +204,7 @@ npm run lint
 
 ### Demo reset script
 
-`demo_reset.py` switches seven files between the solved state (61/61 tests) and the demo's starting state. The starting state ships in `demo_states/broken/` with the four bugs from `prompts/prompts.md`: the price misses the last day, Zod rejects rentals longer than 7 days, «Confirmar» stays loading for water sports gear, and the home carousel has a hydration mismatch. With it, 10 of 61 tests fail. The first run saves the current files as `solved` in `.demo_snapshots/` (ignored by git).
+`demo_reset.py` switches seven files between the solved state (61/61 tests) and the demo's starting state. The starting state ships in `demo_states/broken/` with the four bugs from `prompts/prompts.md`: the price misses the last day, Zod rejects rentals longer than 7 days, «Confirmar» stays loading for water sports gear, and the home carousel has a hydration mismatch. With it, 10 of 61 tests fail. `--solved` takes each file from the last commit, so commit your changes before using it.
 
 ```bash
 uv run demo_reset.py --status             # runs hooks/pre_commit_check.py

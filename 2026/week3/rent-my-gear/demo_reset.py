@@ -7,10 +7,11 @@
   Viene en el repo, en demo_states/broken/ (con extensión .broken para que
   tsc, ESLint y Vitest no lo lean).
 
-`.demo_snapshots/` está en .gitignore, así que un clon nuevo no lo trae.
-El script lo crea solo: la primera vez que corre, guarda los archivos actuales
-(el estado resuelto que viene en el repo) como snapshot `solved`.
-Si guardas tu propio estado con `--snapshot broken`, ese tiene prioridad.
+- solved sale siempre del último commit (`git show HEAD:<archivo>`), así que
+  nunca queda una copia vieja. Haz commit de tus cambios antes de usar --solved.
+
+Si guardas tu propio estado con `--snapshot broken` (en `.demo_snapshots/`,
+ignorado por git), ese tiene prioridad sobre el incluido.
 
 Uso (sin dependencias; con uv o con un venv):
     uv run demo_reset.py --status
@@ -48,13 +49,6 @@ def save(state: str) -> None:
         shutil.copy2(ROOT / rel, target)
 
 
-def ensure_solved_snapshot() -> None:
-    """En un clon nuevo no hay snapshots: el repo trae el estado resuelto, lo guardamos."""
-    if not (SNAPSHOTS / "solved").is_dir():
-        save("solved")
-        print("Primera ejecución: guardé el estado actual como snapshot 'solved' en .demo_snapshots/solved.")
-
-
 def committed_version(rel: str) -> bytes | None:
     """Versión del archivo en el último commit (el estado resuelto del repo)."""
     out = subprocess.run(["git", "show", f"HEAD:./{rel}"], cwd=ROOT, capture_output=True)
@@ -62,16 +56,11 @@ def committed_version(rel: str) -> bytes | None:
 
 
 def restore_solved() -> bool:
-    src_dir = SNAPSHOTS / "solved"
+    """Estado resuelto = versión de cada archivo en el último commit."""
     for rel in FILES:
-        snap = src_dir / rel
-        if snap.is_file():
-            shutil.copy2(snap, ROOT / rel)
-            continue
-        # Snapshot viejo sin este archivo: usa la versión del commit
         data = committed_version(rel)
         if data is None:
-            print(f"No encuentro la versión resuelta de {rel}.")
+            print(f"No encuentro {rel} en el último commit.")
             return False
         (ROOT / rel).write_bytes(data)
     return True
@@ -102,13 +91,12 @@ def main() -> int:
     mode = args[0] if args else "--status"
     if mode == "--snapshot":
         state = args[1] if len(args) > 1 else ""
-        if state not in ("broken", "solved"):
-            print("Uso: uv run demo_reset.py --snapshot [broken | solved]")
+        if state != "broken":
+            print("Uso: uv run demo_reset.py --snapshot broken")
             return 2
         save(state)
         print(f"Guardé el estado actual como snapshot '{state}'.")
         return 0
-    ensure_solved_snapshot()
     if mode == "--broken":
         if not restore_broken():
             return 1

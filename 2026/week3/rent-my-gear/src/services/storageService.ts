@@ -1,5 +1,9 @@
 import { Storage } from "@google-cloud/storage";
+import { promises as fs } from "fs";
+import path from "path";
 import { getEnv } from "@/config/env";
+
+const LOCAL_IMAGES_DIR = path.join(process.cwd(), "public", "generated-images");
 
 // Lazy-initialized storage client
 let storageClient: Storage | null = null;
@@ -24,6 +28,9 @@ function getStorageClient(): Storage {
  */
 function getBucket() {
   const env = getEnv();
+  if (!env.GCS_BUCKET_NAME) {
+    throw new Error("GCS_BUCKET_NAME is not set");
+  }
   return getStorageClient().bucket(env.GCS_BUCKET_NAME);
 }
 
@@ -46,9 +53,18 @@ export async function uploadImage(
   contentType: string = "image/png"
 ): Promise<string> {
   const env = getEnv();
-  const bucket = getBucket();
   const extension = contentType.split("/")[1] || "png";
   const filename = generateFilename(gearId, extension);
+
+  // Local development without a bucket: save under public/ and serve it from there
+  if (!env.GCS_BUCKET_NAME) {
+    const localName = path.basename(filename);
+    await fs.mkdir(LOCAL_IMAGES_DIR, { recursive: true });
+    await fs.writeFile(path.join(LOCAL_IMAGES_DIR, localName), buffer);
+    return `/generated-images/${localName}`;
+  }
+
+  const bucket = getBucket();
 
   const file = bucket.file(filename);
 

@@ -5,6 +5,7 @@ Esta guía complementa los videos de la Unidad 3 con el código actualizado en [
 ## 1. Qué cambió en el código
 - **`src/services/imageService.ts`**: migrado de `@google/generative-ai` a **`@google/genai`**.
 - **Modelo de imagen**: reemplazamos `gemini-2.0-flash-exp` (retirado) por **`gemini-nano-banana-2.1`**, configurable con `GEMINI_IMAGE_MODEL` en `.env.local`.
+- **Imágenes sin llave ni bucket**: el carrusel de la portada ahora genera las imágenes que faltan (antes se quedaba en «Cargando imagen…»). Puedes usar Vertex AI con tus credenciales de gcloud en lugar de `NANO_BANANA_API_KEY`, y sin `GCS_BUCKET_NAME` las imágenes se guardan en `public/generated-images/`. Las dos imágenes del catálogo que apuntaban a un bucket sin acceso (`gear-016` y `gear-017`) ahora se generan al abrirlas.
 - **`.env.example`**: documenta `GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1` junto con las variables de GCS y API key.
 - **Dependencias**: `next` y `eslint-config-next` en 16.5.0, `vitest` con `@vitest/coverage-v8` en 4.1.12 (para que funcione `npm run test:coverage`), `@google-cloud/storage` 9 (sin vulnerabilidades en `npm audit`) y Node 22 o superior (`engines` en `package.json` y `.nvmrc`).
 

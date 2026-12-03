@@ -205,7 +205,7 @@
       "peso": "450g"
     },
     "dailyRate": 25,
-    "imageURL": "https://storage.googleapis.com/rent-my-gear-pictures/gear-images/gear-016-1766411339561-cc3j9i.png"
+    "imageURL": null
   },
   {
     "id": "gear-017",
@@ -218,7 +218,7 @@
       "batería": "8h"
     },
     "dailyRate": 95,
-    "imageURL": "https://storage.googleapis.com/rent-my-gear-pictures/gear-images/gear-017-1766411506687-ct5l7c.png"
+    "imageURL": null
   },
   {
     "id": "gear-018",
