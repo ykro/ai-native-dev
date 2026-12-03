@@ -52,7 +52,7 @@ Contains the **Course Materials**.
 - [ ] Pet cards show name, photo and bio, with several pets (not one static profile).
 - [ ] Swiping right "Likes", swiping left "Passes" (buttons for both actions too).
 - [ ] Liking a pet shows a clear adoption confirmation.
-- [ ] When the stack runs out, a clean empty state offers to restart.
+- [ ] The user never hits a dead end: either the stack refills itself (like the demo) or, if it can run out, a clean empty state offers to restart.
 - [ ] Pets are fetched from Dog CEO API + merged with local JSON.
 - [ ] **Pre-fetch buffer** is implemented (no loading between swipes).
 - [ ] Responsive mobile-first design.

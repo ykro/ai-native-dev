@@ -23,7 +23,7 @@ GEMINI_API_KEY=tu_clave uv run main.py
 - [ ] Se muestran tarjetas de mascotas con nombre, foto y biografía.
 - [ ] Existen acciones funcionales para aprobar (like/adoptar) y descartar (pass/siguiente), actualizando el estado de la pila.
 - [ ] Al aprobar una mascota aparece una confirmación clara de adopción.
-- [ ] Al terminar la pila de mascotas la interfaz muestra un estado vacío limpio con opción de reiniciar o continuar.
+- [ ] El usuario nunca queda sin salida: la pila se rellena sola (como en la demo) o, si se puede acabar, la interfaz muestra un estado vacío limpio con opción de reiniciar.
 - [ ] Las mascotas vienen de Dog CEO API combinadas con el JSON local, con pre-fetch para que no haya carga entre swipes.
 - [ ] Tu app usa React (Vite o Next.js): el auto-grader renderiza tu componente raíz. Una versión en Vue o Svelte sirve como práctica extra, pero no se puede calificar.
 
