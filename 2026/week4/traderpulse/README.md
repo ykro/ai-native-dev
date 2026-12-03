@@ -1,6 +1,6 @@
 # TraderPulse
 
-**TraderPulse** is a high-performance, AI-powered real-time market analysis dashboard. It combines live market data from Yahoo Finance with sentiment analysis powered by Gemini 3 Flash.
+**TraderPulse** is a high-performance, AI-powered real-time market analysis dashboard. It combines live market data from Yahoo Finance with sentiment analysis powered by Gemini 3.8 Flash.
 
 ![TraderPulse Dashboard](./assets/demo-screenshot.png)
 

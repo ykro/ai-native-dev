@@ -3,7 +3,7 @@
 import useSWR from 'swr';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Trophy, Star, TrendingUp } from "lucide-react";
+import { Trophy, Star } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const fetcher = (url: string) => fetch(url).then(r => r.json());

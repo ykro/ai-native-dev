@@ -141,6 +141,31 @@ style: |
     overflow: hidden;
   }
 
+  /* Syntax colors readable on the dark code background */
+  pre code .hljs-string,
+  pre code .hljs-regexp,
+  pre code .hljs-meta .hljs-string,
+  pre code .hljs-attr,
+  pre code .hljs-symbol { color: #86EFAC; }
+  pre code .hljs-keyword,
+  pre code .hljs-selector-tag,
+  pre code .hljs-built_in,
+  pre code .hljs-literal { color: #F9A8D4; }
+  pre code .hljs-number { color: #FCD34D; }
+  pre code .hljs-title,
+  pre code .hljs-title.function_,
+  pre code .hljs-title.class_,
+  pre code .hljs-name,
+  pre code .hljs-type,
+  pre code .hljs-section { color: #93C5FD; }
+  pre code .hljs-comment,
+  pre code .hljs-quote,
+  pre code .hljs-meta { color: #9CA3AF; }
+  pre code .hljs-variable,
+  pre code .hljs-params,
+  pre code .hljs-subst,
+  pre code .hljs-attribute { color: #F3F4F6; }
+
   pre code {
     background: transparent;
     color: #F3F4F6;
@@ -336,7 +361,7 @@ style: |
 
 *   **Stack**: Next.js 16 (Global Frontend), FastAPI (Python Backend).
 *   **Data**: Live stock quotes via Yahoo Finance (`yfinance`).
-*   **AI**: Gemini 3 Flash for "Bullish/Bearish" sentiment detection.
+*   **AI**: Gemini 3.8 Flash for "Bullish/Bearish" sentiment detection.
 *   **Architecture**: Decoupled Monorepo (Frontend + Backend).
 
 <div class="update-box"><strong>UPDATE · Q4 2026:</strong> Actualizado a <code>gemini-3.8-flash</code> con esquema Pydantic (<code>SentimentAnalysis</code>), fallback sin API key y contenedores frontend en <strong>Node 22</strong>.</div>
@@ -400,6 +425,8 @@ Separate concerns, separate scaling, typed REST contract.
 </svg>
 </div>
 
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> El diagrama ahora muestra <code>gemini-3.8-flash</code> y Node 22. El frontend de TraderPulse hace <strong>dos llamadas</strong> al backend: <code>/api/v1/stocks/{symbol}</code> (precio e histórico) y <code>/api/v1/sentiment/{symbol}</code> (análisis de Gemini).</div>
+
 ---
 
 # The "Contract First" Approach
@@ -418,8 +445,8 @@ How do we keep them in sync? **OpenAPI (Swagger)**.
 In **TraderPulse**, our FastAPI Service is not just a data API, it's a **BFF**.
 
 *   **Aggregator**: It calls Yahoo Finance (Source A) + Gemini AI (Source B).
-*   **Transformer**: It merges "Price" + "Sentiment" into a single JSON response for the UI.
-*   **Simplifier**: The Frontend makes *one* call to `/api/v1/sentiment`, not multiple calls to external services.
+*   **Transformer**: `/api/v1/sentiment/{symbol}` fetches the quote from Yahoo Finance, gives it to Gemini as context, and returns a simple `{ sentiment, justification }`.
+*   **Simplifier**: The Frontend makes **two calls** to our API (`/stocks/{symbol}` for price and history, `/sentiment/{symbol}` for the AI view). It never talks to Yahoo Finance or Gemini directly.
 
 ---
 
@@ -427,13 +454,17 @@ In **TraderPulse**, our FastAPI Service is not just a data API, it's a **BFF**.
 
 **Modern Python for AI (FastAPI + Python 3.12+)**
 
-1.  **Validation First**: `Pydantic Settings` (v2+) reads `.env` and crashes early if configs are missing.
+*Project: **front-back-boilerplate** (TraderPulse reads `CORS_ORIGINS` and `GEMINI_API_KEY` with defaults instead).*
+
+1.  **Validation First**: `Pydantic Settings` (v2+) reads `.env` and crashes early if `FRONTEND_URL` is missing. Copy `.env.example` to `.env` first.
 2.  **Security**: Strict CORS Middleware. Only the specific Vercel URL is allowed to talk to us.
 3.  **Performance**: Python 3.12+ has significant speed improvements over older versions.
 
 ---
 
 # Prompt: Backend Specification
+
+*Project: **front-back-boilerplate** (`prompts/front-back-boilerplate.md`), not TraderPulse.*
 
 We explicitly ask for these standards to avoid "Hello World" quality code.
 
@@ -448,6 +479,8 @@ We explicitly ask for these standards to avoid "Hello World" quality code.
 
 **Safety at the Edge**
 
+*Project: **front-back-boilerplate**. TraderPulse's frontend does not use Zod.*
+
 1.  **Runtime Validation**: `Zod` checks environment variables at build time. No more `undefined` API calls.
 2.  **Server Components**: Fetch data on the server (close to the DB/API), send HTML to the user.
 3.  **Client Components**: Handle the interactive bits (Buttons, Optimistic Updates).
@@ -457,6 +490,8 @@ We explicitly ask for these standards to avoid "Hello World" quality code.
 # Prompt: Frontend Specification
 
 Directing the Agent on Architecture.
+
+*Project: **front-back-boilerplate**: the `/health` endpoint and Zod live there, not in TraderPulse.*
 
 > "**Data Consumption**:
 > * Implement a **Server Component** to fetch the `/health` status.
@@ -507,28 +542,35 @@ We need to containerize the FastAPI backend for Cloud Run.
 
 <div class="update-badge">UPDATE</div>
 
-# Example: The Optimized Dockerfile
+<style scoped>
+pre { font-size: 15px; line-height: 1.35; padding: 12px 20px; margin: 4px 0 8px; }
+pre code { font-size: 15px; line-height: 1.35; }
+</style>
 
-The agent generates a production-ready Dockerfile.
+# Example: The Real Dockerfile
 
 ```dockerfile
-# Generated by Agent
-FROM python:3.12-slim as builder
+# Etapa 1: instala las dependencias en un prefijo aparte
+FROM python:3.12-slim AS builder
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
+    && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
+# Etapa 2: imagen final, sin compilador y sin root
 FROM python:3.12-slim
 WORKDIR /app
-COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
-COPY . .
-# Security: Run as non-root
+COPY --from=builder /install /usr/local
+COPY . backend/
 RUN useradd -m appuser && chown -R appuser /app
 USER appuser
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
+# Cloud Run usa el puerto 8080
+EXPOSE 8080
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8080"]
 ```
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En el frontend de TraderPulse (<code>docker-compose.yml</code> y <code>Dockerfile</code>) actualizamos de <code>node:18-alpine</code> a <strong><code>node:22-alpine</code></strong> para compatibilidad completa con Next.js 16.</div>
+<div class="update-box" style="margin-top:8px;padding:10px 18px;font-size:17px;"><strong>UPDATE · Q4 2026:</strong> Este es el archivo real <code>traderpulse/backend/Dockerfile</code>. Ahora es <strong>multi-stage</strong>, corre como <strong>usuario sin privilegios</strong> y arranca <code>backend.main:app</code>. Antes tenía una sola etapa, corría como root y usaba <code>main:app</code>.</div>
 
 ---
 
@@ -610,6 +652,8 @@ Sometimes you want to test a deploy *without* a git commit.
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # CI/CD: Reliability Pipeline
 
 Before we deploy, we verify automatically on every push.
@@ -637,6 +681,8 @@ Before we deploy, we verify automatically on every push.
   <text x="917" y="132" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#059669">Cloud Run + Vercel</text>
 </svg>
 </div>
+
+<div class="update-box" style="padding:10px 18px;font-size:17px;"><strong>UPDATE · Q4 2026:</strong> TraderPulse trae <code>traderpulse/.github/workflows/ci.yml</code>: lint, pruebas y build del frontend, y <code>pytest backend</code>. No construye la imagen ni despliega: eso lo hacen Vercel (Git Ops) y <code>gcloud run deploy</code>. GitHub solo lo ejecuta si <code>.github/</code> está en la raíz de tu repositorio.</div>
 
 ---
 
@@ -688,12 +734,16 @@ Now, code is **Cattle**.
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # The Rise of "Agentic Dev"
 
 *   **Definition**: Building software by describing the *experience* and *outcome* relying on autonomous agents for implementation.
-*   **Tool**: Cursor / Replit / Antigravity.
+*   **Tools**: Claude Code, Codex and Antigravity SDK.
 *   **Risk**: Building a beautiful house with no foundation.
 *   **Mitigation**: The **AI-Native SDLC** (Week 2) – Structural integrity checks.
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> La lista de herramientas ahora es <strong>Claude Code</strong>, <strong>Codex</strong> y <strong>Antigravity SDK</strong>.</div>
 
 ---
 
@@ -779,13 +829,13 @@ Every feature you add that uses AI increases the **Marginal Cost** per user.
 # Latency vs Accuracy
 
 **Trade-off**:
-*   **Gemini 3 Pro**: Higher reasoning, 1-2s latency.
-*   **Gemini 3 Flash**: Lower reasoning, 200ms latency.
+*   **Frontier models (e.g., Gemini 4 Neon)**: Higher reasoning, slower responses.
+*   **Gemini 3.8 Flash**: Lower reasoning, much faster responses.
 
 **In TraderPulse**:
 We use **Flash** because "Real-time" sentiment requires speed. We accept slightly less nuance for significantly faster updates.
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En Q4 2026: usa <strong>Gemini 3.8 Flash</strong> o <strong>Hydrogen</strong> para inferencia rápida dentro de la app, y <strong>Neon, Argon, Carbon, Opus 5.5 o Sol 6.2</strong> en tu entorno de desarrollo para diseño, pruebas y ops.</div>
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Usa <strong>Gemini 3.8 Flash</strong> o <strong>Hydrogen</strong> para inferencia rápida dentro de la app, y <strong>Gemini 4 Neon, Argon, Carbon, Claude Opus 5.5 o Sol 6.2</strong> en tu entorno de desarrollo para diseño, pruebas y ops. <strong>Gemini 3.8 Flash</strong> tiene niveles de <em>thinking</em> ajustables: el trade-off entre latencia y razonamiento se ajusta dentro del mismo modelo.</div>
 
 ---
 
@@ -843,6 +893,8 @@ async def analyze_sentiment(symbol: str, market_data: dict):
 
 **Context**: Users visit the dashboard but don't stay. We need to "hook" them.
 
+**Starting point**: the repo already ships `GET /api/v1/gamification/status` (it returns **simulated** fixed data) and the `GamificationSidebar` component. The challenge is to make it **real**.
+
 **Objective**: Implement a **Gamification System** into TraderPulse.
 1.  **XP System**: Users gain "Analysis Points" for every stock they analyze.
 2.  **Badges**: Award "Bull Market Expert" badge after 5 analyses.
@@ -856,13 +908,14 @@ async def analyze_sentiment(symbol: str, market_data: dict):
 
 # Definition of Done
 
-- [ ] **Backend**: `/api/v1/gamification` endpoint returns points.
+- [ ] **Backend**: `GET /api/v1/gamification/status` returns points computed from real analyses (not the fixed simulated values).
+- [ ] **Badge**: "Bull Market Expert" unlocks after 5 analyses.
 - [ ] **Frontend**: Sidebar displays "Level" and a Progress Bar.
-- [ ] **State**: Clicking a stock updates the local points counter (Client-side optimistic update).
+- [ ] **State**: Analyzing a stock updates the points counter (Client-side optimistic update).
 - [ ] **Notification**: Sonner Toast "XP Gained!" on analysis.
 - [ ] **Deploy**: Successfully deployed to Vercel/Cloud Run.
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Verifica <code>pytest backend/tests/test_api.py</code> (4/4) y <code>npm run build</code>. Guía completa en <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/week4/GUIA-PRACTICA-TRADERPULSE.md">2026/week4/GUIA-PRACTICA-TRADERPULSE.md</a>.</div>
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> El endpoint y el sidebar ya existen: el reto es volverlos reales. Verifica <code>pytest backend</code> desde <code>traderpulse/</code> (4/4), y <code>npm run lint</code>, <code>npm test</code> y <code>npm run build</code> en <code>frontend/</code>. Guía completa en <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/week4/GUIA-PRACTICA-TRADERPULSE.md">2026/week4/GUIA-PRACTICA-TRADERPULSE.md</a>.</div>
 
 ---
 
@@ -886,4 +939,4 @@ async def analyze_sentiment(symbol: str, market_data: dict):
 *   **[The End of Programming (Matt Welsh)](https://cacm.acm.org/magazines/2023/1/267976-the-end-of-programming/fulltext)** - Controversial but essential reading.
 *   **[Code as Commodity (Chris Messina)](https://medium.com/chris-messina/code-as-commodity-b9b7492dc4eb)** - The rise of the Mixologist, Producer, and Architect.
 *   **[Jevons Paradox in AI](https://en.wikipedia.org/wiki/Jevons_paradox)** - Why AI won't reduce the demand for code, but explode it.
-*   **[Software 2.0 (Andrej Karpathy)](https://karpathy.medium.com/software-2-0-a8187158058c)** - The shift from explicit code to learned weights.
+*   **[Software 2.0 (Andrej Karpathy)](https://karpathy.medium.com/software-2-0-a64152b37c35)** - The shift from explicit code to learned weights.

@@ -10,7 +10,10 @@ TraderPulse is a real-time, AI-powered financial market analysis dashboard. It c
 
 ## Development Commands
 
-### Backend (from `/backend`)
+### Backend (from the project root, `traderpulse/`, not from `/backend`)
+
+The backend uses relative imports, so run it as the `backend` package.
+`uvicorn main:app` from inside `backend/` fails with `attempted relative import with no known parent package`.
 
 ```bash
 # Setup virtual environment
@@ -18,16 +21,19 @@ python3 -m venv .venv
 source .venv/bin/activate  # macOS/Linux
 
 # Install dependencies
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
+
+# Optional: add your Gemini key (without it the API returns demo sentiment)
+cp backend/.env.example backend/.env
 
 # Run development server (auto-reload)
-uvicorn main:app --reload --port 8000
+uvicorn backend.main:app --reload --port 8000
 
 # Run tests
-pytest
+pytest backend
 
 # Run single test file
-pytest tests/test_api.py -v
+pytest backend/tests/test_api.py -v
 ```
 
 ### Frontend (from `/frontend`)
@@ -48,11 +54,11 @@ npm run start
 # Lint code
 npm run lint
 
-# Run tests
-npx vitest
+# Run tests (once)
+npm test
 
-# Run single test
-npx vitest TickerTape
+# Run single test file
+npx vitest run TickerTape
 ```
 
 ### Full Stack (Docker)

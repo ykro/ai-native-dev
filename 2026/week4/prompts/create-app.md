@@ -1,11 +1,11 @@
 **Objective:**
-Develop **TraderPulse**, a high-performance SaaS dashboard for real-time market analysis. The application must feature a decoupled architecture with a **FastAPI** backend (Python 3.12+) and a **Next.js 16** frontend, integrated with **Yahoo Finance** for data and **Gemini 3 Flash** for AI-driven sentiment analysis.
+Develop **TraderPulse**, a high-performance SaaS dashboard for real-time market analysis. The application must feature a decoupled architecture with a **FastAPI** backend (Python 3.12+) and a **Next.js 16** frontend, integrated with **Yahoo Finance** for data and **Gemini 3.8 Flash** for AI-driven sentiment analysis.
 
 **Technical Requirements:**
 
 *   **Backend:** FastAPI, Uvicorn, Python 3.12+, `python-dotenv` for config.
 *   **Frontend:** Next.js 16 (App Router), Tailwind CSS, **shadcn/ui**, **Lucide React** (Icons).
-*   **AI:** Gemini 3 Flash via `google-genai` SDK.
+*   **AI:** Gemini 3.8 Flash via `google-genai` SDK.
 *   **API Data:** Yahoo Finance (via `yfinance` library).
 *   **Language:** UI and alerts in **Spanish**; code, variables, and documentation in **English**.
 *   **Persistence (Optional/Mock):** Memory-based cache or mock layer only for user points (gamification).
@@ -19,7 +19,7 @@ Develop **TraderPulse**, a high-performance SaaS dashboard for real-time market 
 *   **Directory:** `/backend`
 *   **Core Logic:**
     *   `services/market_service.py`: Wrapper for **yfinance** to fetch real-time quotes (`fast_info`) and historical data.
-    *   `services/ai_service.py`: Logic to send market headlines/data to **Gemini 3 Flash** and retrieve a structured sentiment analysis (Bullish/Bearish/Neutral) and a brief justification in Spanish.
+    *   `services/ai_service.py`: Logic to send market headlines/data to **Gemini 3.8 Flash** and retrieve a structured sentiment analysis (Bullish/Bearish/Neutral) and a brief justification in Spanish.
 *   **Endpoints:**
     *   `GET /api/v1/stocks/{symbol}`: Returns current price, change, and volume.
     *   `GET /api/v1/sentiment/{symbol}`: Returns the AI-generated sentiment analysis.

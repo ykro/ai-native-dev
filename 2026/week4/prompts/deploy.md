@@ -5,7 +5,7 @@ Deploy the **TraderPulse** SaaS to production. The backend (FastAPI + Python 3.1
 
 *   **Backend:** Python 3.12-slim
 *   **Market Data:** Yahoo Finance (`yfinance`). **No API Key required**.
-*   **AI:** Gemini 3 Flash. Requires `GEMINI_API_KEY`.
+*   **AI:** Gemini 3.8 Flash. Requires `GEMINI_API_KEY`.
 *   **Security:** Google Secret Manager (GSM) for `GEMINI_API_KEY`.
 *   **Frontend:** Next.js 16.
 
@@ -33,9 +33,9 @@ Deploy the **TraderPulse** SaaS to production. The backend (FastAPI + Python 3.1
 
 **Step 4: CORS Final Sync**
 
-1.  **Final Loop:** Once Vercel provides the production domain, update the Cloud Run environment variable `FRONTEND_URL` to that domain to lock down the CORS policy.
+1.  **Final Loop:** Once Vercel provides the production domain, update the Cloud Run environment variable `CORS_ORIGINS` (TraderPulse) to that domain to lock down the CORS policy. In `front-back-boilerplate` the variable is `FRONTEND_URL`.
 
 **Step 5: Smoke Test Documentation**
 
-1.  Verify `/api/v1/health` on Cloud Run.
+1.  Verify the API responds on Cloud Run: `GET /` returns `{"message": "TraderPulse API is running"}` (`/api/v1/health` exists only in `front-back-boilerplate`).
 2.  Verify the Frontend-Backend-AI handshake on the Vercel URL.

@@ -5,9 +5,11 @@ services:
       dockerfile: Dockerfile
     ports:
       - "8000:8080"
+    # Reads GEMINI_API_KEY from backend/.env if the file exists (optional)
+    env_file:
+      - path: ./backend/.env
+        required: false
     environment:
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.8-flash}
       - CORS_ORIGINS=http://localhost:3000
     volumes:
       - ./backend:/app/backend

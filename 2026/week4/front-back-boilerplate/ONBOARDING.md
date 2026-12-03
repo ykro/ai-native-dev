@@ -18,7 +18,7 @@ Ensure you have the following tools installed on your machine:
 1.  **Python 3.12+**
     *   Verify: `python3 --version`
     *   *Note: The project is ready for Python 3.14 (free-threading support), but compatible with 3.12+.*
-2.  **Node.js 20+** (LTS recommended)
+2.  **Node.js 20.9+** (22 recommended)
     *   Verify: `node -v`
 3.  **Git**
     *   Verify: `git --version`
@@ -50,9 +50,9 @@ The backend resides in the `/backend` directory.
     *Troubleshooting:* If you see an error about "flat-layout", ensure your `pyproject.toml` has `[tool.setuptools] py-modules = ["main", "config"]`.
 
 4.  **Configure Environment:**
-    Create a `.env` file (optional, defaults are safe for dev):
+    Copy the example file. The `.env` is required: without it `uvicorn` and `pytest` fail with `FRONTEND_URL Field required`.
     ```bash
-    echo "FRONTEND_URL=http://localhost:3000" > .env
+    cp .env.example .env
     ```
 
 5.  **Start the Server:**
@@ -77,9 +77,9 @@ The frontend resides in the `/frontend` directory.
     ```
 
 3.  **Configure Environment:**
-    Copy the example environment file:
+    The repo already includes `frontend/.env.local`; you don't need to create it. If you deleted it, recreate it:
     ```bash
-    cp .env.example .env.local
+    echo "NEXT_PUBLIC_API_URL=http://localhost:8000" > .env.local
     ```
     *Note: Verify `NEXT_PUBLIC_API_URL` serves your backend (default: `http://localhost:8000`).*
 

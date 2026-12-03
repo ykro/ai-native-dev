@@ -15,7 +15,7 @@ Welcome to the final week of the "AI Native Dev" course. This week we focus on *
 *   **Google Cloud Run**: Serverless Container platform for Python Backend.
 *   **Vercel**: Edge Platform for Next.js Frontend.
 *   **Docker**: Containerization for consistent environments.
-*   **Gemini 3 Flash**: Low-latency AI model for real-time sentiment analysis.
+*   **Gemini 3.8 Flash** (`gemini-3.8-flash`): Low-latency AI model for real-time sentiment analysis.
 
 ## Directory Structure
 
@@ -29,6 +29,10 @@ The Source Code for the Weekly Project.
 Contains the **Prompt Library** for this week.
 *   **`create-app.md`**: Master prompt for generating the TraderPulse SaaS.
 *   **`deploy.md`**: Step-by-step prompts for Cloud Run and Vercel deployment.
+*   **`front-back-boilerplate.md`**: Prompt for the decoupled Next.js + FastAPI boilerplate (`front-back-boilerplate/`).
+
+### `front-back-boilerplate/`
+Minimal Next.js 16 + FastAPI starter (health check, Zod-validated env, CORS). Copy `backend/.env.example` to `backend/.env` before you run it. The slides about `FRONTEND_URL`, Zod and `/health` describe this project, not TraderPulse.
 
 ### `slides/`
 Contains the **Course Materials**.
@@ -40,10 +44,13 @@ Contains the **Course Materials**.
 
 **Context**: Users visit the dashboard but don't stay. We need a "hook".
 
+**Starting point**: The repo already ships `GET /api/v1/gamification/status` (it returns **simulated** fixed data) and the `GamificationSidebar` component. Your job is to make it real.
+
 **Definition of Done**:
-- [ ] **Backend**: `/api/v1/gamification` endpoint returns points/badges.
+- [ ] **Backend**: `GET /api/v1/gamification/status` returns points/badges computed from real analyses (each sentiment analysis adds XP), not fixed values.
+- [ ] **Badge**: The "Bull Market Expert" badge unlocks after 5 analyses.
 - [ ] **Frontend**: Sidebar displays "Level" (e.g., "Analyst Lvl 1") and a Progress Bar.
-- [ ] **Interaction**: Clicking a stock symbol updates the local points counter (Optimistic UI).
+- [ ] **Interaction**: Analyzing a stock symbol updates the points counter right away (Optimistic UI).
 - [ ] **Notification**: Sonner Toast "XP Gained!" appears on analysis.
 - [ ] **Production**: Successfully deployed to Vercel and Cloud Run.
 
@@ -56,5 +63,5 @@ Contains the **Course Materials**.
 
 ### Future of Dev
 *   [The End of Programming (Matt Welsh)](https://cacm.acm.org/magazines/2023/1/267976-the-end-of-programming/fulltext)
-*   [Software 2.0 (Andrej Karpathy)](https://karpathy.medium.com/software-2-0-a8187158058c)
+*   [Software 2.0 (Andrej Karpathy)](https://karpathy.medium.com/software-2-0-a64152b37c35)
 *   [Jevons Paradox in AI](https://en.wikipedia.org/wiki/Jevons_paradox)

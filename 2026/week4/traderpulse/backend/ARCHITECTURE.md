@@ -30,7 +30,7 @@ backend/
 
 ### 3. Data Validation: Pydantic Everywhere
 **Decision**: Use Pydantic for both Configuration (`config.py`) and API Data Transfer Objects (DTOs).
-**Reasoning**: "Fail Fast". We want the application to crash immediately on startup if an API key is missing (Config) or reject a request instantly if data is malformed (Routers). Pydantic guarantees that valid data enters our system.
+**Reasoning**: "Fail Fast". We want the application to fail at startup when a setting has the wrong type (Config) and to reject a request instantly when its data is malformed (Routers). `GEMINI_API_KEY` is the exception: it is optional, and without it the API returns demo sentiment. Pydantic guarantees that valid data enters our system.
 
 ### 4. Market Data: Yahoo Finance (`yfinance`)
 **Decision**: Migrated from Alpha Vantage to `yfinance`.
@@ -38,6 +38,6 @@ backend/
 - **Problem**: Alpha Vantage's free tier (5 API calls/min) was insufficient for a real-time ticker tape application, causing frequent failures and a poor user experience.
 - **Solution**: `yfinance` scrapes Yahoo Finance data. While not an official API, it offers higher throughput for our educational/demo use case and allows for real-time `fast_info` access without rate-limit blocking.
 
-### 5. AI Engine: Gemini 3 Flash
-**Decision**: Selected **Gemini 1.5 Flash** (via `google-genai`).
-**Reasoning**: We needed a model with very low latency to provide "instant" sentiment analysis feedback to the user. "Flash" models are optimized for speed and cost, making them perfect for this high-frequency interaction compared to larger "Pro" models.
+### 5. AI Engine: Gemini 3.8 Flash
+**Decision**: Selected **Gemini 3.8 Flash** (`gemini-3.8-flash`, via `google-genai`; the name comes from the `GEMINI_MODEL` setting).
+**Reasoning**: Using Pydantic's `response_schema`, the model must return `{sentiment, justification}`. We needed a model with very low latency to provide "instant" sentiment analysis feedback to the user. "Flash" models are optimized for speed and cost, making them perfect for this high-frequency interaction compared to larger "Pro" models.

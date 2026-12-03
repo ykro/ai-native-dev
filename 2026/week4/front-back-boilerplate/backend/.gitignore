@@ -6,8 +6,8 @@ __pycache__/
 # Virtual Environment
 venv/
 env/
-# including .env files because this example runs locally
-#.env
+# local config copied from .env.example
+.env
 
 # Distribution / Packaging
 dist/

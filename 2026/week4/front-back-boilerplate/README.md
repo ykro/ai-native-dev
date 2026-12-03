@@ -30,7 +30,7 @@ For detailed setup instructions, please refer to [ONBOARDING.md](ONBOARDING.md).
 For architecture decisions and patterns, see [TECHNICAL_DOCS.md](TECHNICAL_DOCS.md).
 
 > [!NOTE]
-> This repository includes default `.env` files (specifically `.env` in backend and `.env.local` in frontend). These are purposely included to simplify the local setup of this example project and contain **only** configuration URLs, not sensitive secrets.
+> The repository includes `frontend/.env.local` and `backend/.env.example`. Copy the example to `backend/.env` before you run the backend or its tests (the Quick Start below does it). Without that file, `pytest` and `uvicorn` fail with `FRONTEND_URL Field required`. Both files contain **only** configuration URLs, not secrets.
 
 ### Backend (Python 3.14)
 
@@ -38,8 +38,11 @@ Navigate to `/backend`:
 
 ```bash
 cd backend
-# Create virtual environment
-python3.14 -m venv venv
+# Create the config file (the repo only ships .env.example)
+cp .env.example .env
+
+# Create virtual environment (Python 3.12+ works)
+python3 -m venv venv
 source venv/bin/activate
 
 # Install dependencies

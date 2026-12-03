@@ -13,7 +13,7 @@ TraderPulse follows a clean, decoupled architecture:
 graph TD
     Client[Next.js Frontend] -->|REST API| API[FastAPI Backend]
     API -->|Internal Call| YF[Yahoo Finance Library]
-    API -->|HTTP Request| Gemini[Gemini 3 Flash API]
+    API -->|HTTP Request| Gemini[Gemini 3.8 Flash API]
     
     subgraph Backend Services
         API --> MarketService

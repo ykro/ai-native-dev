@@ -56,7 +56,7 @@ export default function SentimentWidget({ symbol }: Props) {
                         </div>
                         <div className="p-4 bg-slate-800/30 rounded-lg border border-slate-700/50">
                             <p className="text-slate-300 text-sm leading-relaxed italic">
-                                "{data.justification}"
+                                &ldquo;{data.justification}&rdquo;
                             </p>
                         </div>
                     </div>

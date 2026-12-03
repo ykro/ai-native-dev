@@ -5,7 +5,7 @@ Welcome to the TraderPulse Frontend! This guide provides a comprehensive overvie
 ## 1. Quick Setup
 
 ### Prerequisites
-- **Node.js 20+**
+- **Node.js 20.9+** (22 recommended)
 - **npm** (comes with Node)
 
 ### Environment Setup

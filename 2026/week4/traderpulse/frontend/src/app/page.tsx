@@ -31,7 +31,7 @@ export default function Home() {
                         description: `El símbolo '${query}' no existe o no se pudo cargar.`
                     });
                 }
-            } catch (err) {
+            } catch {
                 toast.error("Error de conexión", {
                     description: "No se pudo conectar con el servidor."
                 });

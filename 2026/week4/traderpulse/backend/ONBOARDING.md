@@ -6,12 +6,12 @@ Welcome to the TraderPulse Backend! This guide is designed to take you from "zer
 
 ### Prerequisites
 - **Python 3.12+** (`python3 --version`)
-- **Pip** (`pip --version`)
+- **Pip** (`pip --version`) inside the virtual environment, or [`uv`](https://docs.astral.sh/uv/)
 
 ### Environment Setup
-1.  **Clone & Navigate**:
+1.  **Navigate to the project root** (`traderpulse/`, the folder that contains `backend/` and `frontend/`):
     ```bash
-    cd backend
+    cd traderpulse
     ```
 2.  **Create Virtual Environment** (Critical for isolation):
     ```bash
@@ -22,18 +22,24 @@ Welcome to the TraderPulse Backend! This guide is designed to take you from "zer
     - Windows: `.venv\Scripts\Activate`
 4.  **Install Dependencies**:
     ```bash
-    pip install -r requirements.txt
+    pip install -r backend/requirements.txt
     ```
+    With `uv` instead: `uv venv && uv pip install -r backend/requirements.txt`.
 5.  **Environment Variables**:
-    Create a `.env` file in `backend/`:
+    Copy the example and put your key in it:
+    ```bash
+    cp backend/.env.example backend/.env
+    ```
     ```env
-    # Required: Get a free key from https://aistudio.google.com/
+    # Optional: get a free key from https://aistudio.google.com/
+    # Without it the API returns demo sentiment ("Modo demo sin GEMINI_API_KEY").
     GEMINI_API_KEY=your_key_here
     ```
 
 ### Run Server
+Run it from the project root as the `backend` package. `uvicorn main:app` from inside `backend/` fails because the code uses relative imports.
 ```bash
-uvicorn main:app --reload --port 8000
+uvicorn backend.main:app --reload --port 8000
 ```
 - API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
 
@@ -65,8 +71,7 @@ We use **FastAPI** because of its speed, native async support (crucial for calli
 
 ```
 backend/
-├── .venv/               # Virtual environment (Git ignored)
-├── .env                 # Secrets (Git ignored)
+├── .env                 # Your copy of .env.example (Git ignored)
 ├── main.py              # Application entry point. Registers routers, CORS.
 ├── config.py            # Settings classes.
 ├── requirements.txt     # Dependency list.
@@ -91,7 +96,7 @@ backend/
 - **VS Code Debugger**:
     1.  Create a `.vscode/launch.json`:
     2.  Use "Python: FastAPI" configuration.
-    3.  Set "Application" to `main.py`.
+    3.  Set the module to `backend.main:app` and the working directory to the project root.
 
 ## 5. Coding Standards
 
@@ -105,9 +110,9 @@ backend/
 
 ## 6. Testing
 
-We use `pytest`.
+We use `pytest`. Run it from the project root:
 ```bash
-pytest
+pytest backend
 ```
 - Tests are located in `tests/`.
 - We currently focus on integration tests that mock external calls or hit public APIs (be careful with rate limits).

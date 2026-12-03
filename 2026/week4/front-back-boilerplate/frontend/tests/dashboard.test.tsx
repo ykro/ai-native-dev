@@ -20,10 +20,10 @@ describe('StatusCard Component', () => {
 
     test('retry button triggers fetch and updates state', async () => {
         // Mock success response
-        (global.fetch as any).mockResolvedValue({
+        vi.mocked(global.fetch).mockResolvedValue({
             ok: true,
             json: async () => ({ status: 'active' })
-        })
+        } as Response)
 
         render(<StatusCard initialStatus="error" />)
 

@@ -6,7 +6,7 @@ Welcome to the **TraderPulse** project! This document serves as the starting poi
 
 If you just want to run the application without setting up local development environments:
 
-1.  **Backend Config**: Create `backend/.env` (see [Backend Onboarding](./backend/ONBOARDING.md) for details).
+1.  **Backend Config** (optional): `cp backend/.env.example backend/.env` and add your `GEMINI_API_KEY`. Without a key the API returns demo sentiment. See [Backend Onboarding](./backend/ONBOARDING.md).
 2.  **Run**:
     ```bash
     docker-compose up --build
@@ -22,11 +22,11 @@ For active development, you should set up the backend and frontend separately. P
 ### 1. Backend Setup (Python/FastAPI)
 > Go to: **[Backend Onboarding Guide](./backend/ONBOARDING.md)**
 - **Prerequisites**: Python 3.12+
-- **Key Steps**: Virtual Env creation, Dependency installation, Environment Variables.
+- **Key Steps**: Virtual Env creation, Dependency installation, Environment Variables. Run the API from this folder with `uvicorn backend.main:app --reload --port 8000`.
 
 ### 2. Frontend Setup (Next.js)
 > Go to: **[Frontend Onboarding Guide](./frontend/ONBOARDING.md)**
-- **Prerequisites**: Node.js 20+
+- **Prerequisites**: Node.js 20.9+ (22 recommended)
 - **Key Steps**: `npm install`, Environment Variables.
 
 ## 📚 Documentation Index

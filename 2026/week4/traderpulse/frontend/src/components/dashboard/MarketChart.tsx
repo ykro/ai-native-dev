@@ -3,13 +3,18 @@
 import useSWR from 'swr';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
+import { XAxis, YAxis, Tooltip, ResponsiveContainer, Area, AreaChart } from 'recharts';
 
 const fetcher = (url: string) => fetch(url).then(r => r.json());
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
 interface Props {
     symbol: string;
+}
+
+interface HistoricalPoint {
+    date: string;
+    close: number;
 }
 
 export default function MarketChart({ symbol }: Props) {
@@ -22,7 +27,7 @@ export default function MarketChart({ symbol }: Props) {
         return <div className="text-slate-400 text-sm p-4">Datos históricos no disponibles</div>;
     }
 
-    const chartData = [...data.historical].sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    const chartData = ([...data.historical] as HistoricalPoint[]).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
     const latestPrice = data.realtime?.price ? parseFloat(data.realtime.price) : 0;
     const changeColor = "#22c55e"; // Green default for now
 

@@ -12,6 +12,7 @@ A decoupled Backend for Frontend (BFF) boilerplate with FastAPI backend and Next
 
 ```bash
 # Setup
+cp .env.example .env   # required: the repo only ships .env.example
 python3 -m venv venv
 source venv/bin/activate
 pip install -e ".[test]"
@@ -23,7 +24,7 @@ uvicorn main:app --reload
 pytest
 
 # Run single test
-pytest tests/test_main.py::test_health_check -v
+pytest tests/test_main.py::test_health_check_structure -v
 ```
 
 ### Frontend (from `frontend/` directory)
@@ -89,7 +90,7 @@ Browser → Next.js 16 (port 3000) → FastAPI (port 8000)
 
 ## Environment Variables
 
-### Backend (`backend/.env`)
+### Backend (`backend/.env`, copy it from `backend/.env.example`)
 ```
 FRONTEND_URL=http://localhost:3000  # Required for CORS
 ```
