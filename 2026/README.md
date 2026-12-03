@@ -15,7 +15,7 @@ Welcome to the **AI Native Dev** course repository. This 4-week program transfor
 
 *   **Models**: `gemini-3.8-flash` in the apps (see [ACTUALIZACION-MODELOS-Y-CODIGO.md](./ACTUALIZACION-MODELOS-Y-CODIGO.md) for the current model lineup).
 *   **Frontend**: Next.js 16, React 19, Vite 8, Tailwind CSS 4, Shadcn/UI.
-*   **Runtime**: Node.js 20.9+ (22 recommended), Python with `uv` or a `venv`.
+*   **Runtime**: Node.js 22+ (Rent-My-Gear requires it; the other apps run on 20.9+), Python with `uv` or a `venv`.
 *   **Backend**: Python 3.12+, FastAPI, Pydantic.
 *   **DevOps**: Docker, Google Cloud Run, Vercel.
 *   **Development Environments**: Antigravity, Claude Code, Codex, Gemini CLI.

@@ -6,7 +6,7 @@ Esta guía complementa los videos de la Unidad 3 con el código actualizado en [
 - **`src/services/imageService.ts`**: migrado de `@google/generative-ai` a **`@google/genai`**.
 - **Modelo de imagen**: reemplazamos `gemini-2.0-flash-exp` (retirado) por **`gemini-nano-banana-2.1`**, configurable con `GEMINI_IMAGE_MODEL` en `.env.local`.
 - **`.env.example`**: documenta `GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1` junto con las variables de GCS y API key.
-- **Dependencias**: `next` y `eslint-config-next` en 16.5.0, `vitest` con `@vitest/coverage-v8` en 4.1.12 (para que funcione `npm run test:coverage`) y Node 20.9 o superior (`engines` en `package.json`; recomendamos 22).
+- **Dependencias**: `next` y `eslint-config-next` en 16.5.0, `vitest` con `@vitest/coverage-v8` en 4.1.12 (para que funcione `npm run test:coverage`), `@google-cloud/storage` 9 (sin vulnerabilidades en `npm audit`) y Node 22 o superior (`engines` en `package.json` y `.nvmrc`).
 
 ## 2. Cómo correrlo y probarlo localmente
 ```bash
@@ -42,6 +42,6 @@ El servidor MCP muestra la misma regla en Python. No reemplaza tu lógica en Typ
 - [ ] `npm run build` compila sin errores.
 
 ## 4. Práctica adicional recomendada
-1. Pide a un modelo orientado a razonamiento (`Argon`, `Neon`, `Opus 5.5` o `Sol 6.2`) que escriba primero los tests fallidos (fase **Red**) para un descuento por renta semanal (> 7 días) compatible con Smart Insurance.
+1. Pide a un modelo orientado a razonamiento (`Gemini 4 Argon`, `Gemini 4 Neon`, `Claude Opus 5.5` o `GPT-6.2 Sol`) que escriba primero los tests fallidos (fase **Red**) para un descuento por renta semanal (> 7 días) compatible con Smart Insurance.
 2. Ejecuta `npm run test:run` para confirmar que fallan por la razón correcta antes de implementar la lógica.
 3. Implementa solo lo necesario para que pasen (fase **Green**) y limpia el código (fase **Refactor**).

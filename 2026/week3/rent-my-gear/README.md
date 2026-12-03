@@ -67,7 +67,7 @@ UNSPLASH_ACCESS_KEY=your-unsplash-key
 
 ### 2. Installation
 
-Requires Node.js 20.9 or newer (22 recommended).
+Requires Node.js 22 or newer (`@google-cloud/storage` 9 needs it).
 
 ```bash
 npm install

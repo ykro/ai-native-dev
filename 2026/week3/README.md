@@ -27,7 +27,7 @@ Welcome to Week 3. This week we focus on **Reliability**. You will learn how to 
 
 ### `rent-my-gear/`
 The Next.js Application source code.
-*   **Stack**: Next.js 16, Tailwind, Shadcn. Requires Node.js 20.9+ (22 recommended).
+*   **Stack**: Next.js 16, Tailwind, Shadcn. Requires Node.js 22+.
 *   **Docs**: See `docs/` folder for Architecture and Diagrams.
 
 ### `prompts/`

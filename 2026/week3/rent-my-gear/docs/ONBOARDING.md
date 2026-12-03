@@ -20,7 +20,7 @@ Welcome to the Rent my Gear project! This guide will help you understand the cod
 
 ### Prerequisites
 
-- Node.js 20.9+ (recomendado 22; el `package.json` lo exige en `engines`)
+- Node.js 22 o superior (el `package.json` lo exige en `engines`)
 - npm or yarn
 - Python 3.10+ with `uv` (for scripts)
 - Google Cloud account (for GCS)
