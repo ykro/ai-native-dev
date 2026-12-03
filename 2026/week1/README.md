@@ -45,11 +45,14 @@ Contains the **Course Materials**.
 
 ## The Challenge
 
-**Objective**: Re-build the PawsMatch demo app using a **different technology stack**.
+**Objective**: Re-build the PawsMatch demo app with a **different stack** from the demo, keeping React (for example Next.js instead of Vite, or another styling or state library). The auto-grader renders your React root component, so a non-React version (Vue, Svelte) cannot be graded; build one only as extra practice.
 
 **Definition of Done**:
-- [ ] Project compiles/runs without errors.
-- [ ] Swiping right "Likes", swiping left "Passes".
+- [ ] Project compiles/runs without errors (`npm run build`).
+- [ ] Pet cards show name, photo and bio, with several pets (not one static profile).
+- [ ] Swiping right "Likes", swiping left "Passes" (buttons for both actions too).
+- [ ] Liking a pet shows a clear adoption confirmation.
+- [ ] When the stack runs out, a clean empty state offers to restart.
 - [ ] Pets are fetched from Dog CEO API + merged with local JSON.
 - [ ] **Pre-fetch buffer** is implemented (no loading between swipes).
 - [ ] Responsive mobile-first design.
@@ -58,13 +61,12 @@ Contains the **Course Materials**.
 **Constraints**:
 1.  **Functionality**: Must have 100% feature parity.
 2.  **Design**: Must look *exactly* the same (Glassmorphism).
-3.  **Tech**: You cannot use React.
 
 ## Resources
 *   [The Illustrated Transformer (Jay Alammar)](https://jalammar.github.io/illustrated-transformer/)
-*   [The AI-Native Developer: A manifest](https://www.swyx.io/ai-native-dev)
+*   [The Rise of the AI Engineer (swyx)](https://www.latent.space/p/ai-engineer)
 *   [Chain-of-Thought Prompting Elicits Reasoning](https://arxiv.org/abs/2201.11903)
 *   [Building LLM Applications for Production](https://huyenchip.com/2023/04/11/llm-engineering.html)
-*   [My Experience with Claude Code 2.0](https://sankalp.bearblog.dev/my-experience-with-claude-code-20-and-how-to-get-better-at-using-coding-agents/)
+*   [A Guide to Claude Code 2.0 (Sankalp)](https://sankalp.bearblog.dev/my-experience-with-claude-code-20-and-how-to-get-better-at-using-coding-agents/)
 
 Good luck!

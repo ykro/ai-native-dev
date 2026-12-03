@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Copies saved by demo_reset.py
     ".demo_snapshots/**",
+    "coverage/**",
   ]),
 ]);
 

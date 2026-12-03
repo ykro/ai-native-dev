@@ -24,7 +24,8 @@ GEMINI_API_KEY=tu_clave uv run main.py
 - [ ] Existen acciones funcionales para aprobar (like/adoptar) y descartar (pass/siguiente), actualizando el estado de la pila.
 - [ ] Al aprobar una mascota aparece una confirmación clara de adopción.
 - [ ] Al terminar la pila de mascotas la interfaz muestra un estado vacío limpio con opción de reiniciar o continuar.
-- [ ] Si elegiste el reto en otro stack, asegúrate de mantener una interfaz clara y scripts estándar en `package.json`.
+- [ ] Las mascotas vienen de Dog CEO API combinadas con el JSON local, con pre-fetch para que no haya carga entre swipes.
+- [ ] Tu app usa React (Vite o Next.js): el auto-grader renderiza tu componente raíz. Una versión en Vue o Svelte sirve como práctica extra, pero no se puede calificar.
 
 ## 4. Práctica adicional recomendada
 1. Pide a tu agente (con `Gemini 4 Neon`, `Gemini 4 Carbon`, `Claude Opus 5.5` o `GPT-6.2 Sol`) que agregue un filtro por energía o tamaño usando un contrato de tipos explícito en `src/types/pet.ts`.

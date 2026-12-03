@@ -894,19 +894,22 @@ export const fetchRandomPetProfile = async (): Promise<PetProfile> => {
 
 ---
 
+<div class="update-badge">UPDATE</div>
+
 # The Challenge
 
-**Objective**: Re-build the PawsMatch demo app using a **different technology stack**.
+**Objective**: Re-build the PawsMatch demo app using a **different stack**, keeping React.
 
 **Constraints**:
 1.  **Functionality**: Must have 100% feature parity (Swiping, API integration, Adoption flow).
 2.  **Design**: Must look *exactly* the same (Glassmorphism, Animations).
-3.  **Tech**: You cannot use React.
 
 **Suggested Stacks**:
-- Vue 3 + Pinia + Tailwind
-- Svelte 5 + Tailwind
-- Vanilla JS + CSS Modules (Hard mode)
+- Next.js (App Router) + Tailwind
+- Vite + React + Zustand
+- React + CSS Modules (Hard mode)
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> El video pide no usar React. El auto-grader renderiza tu componente raíz de React, así que quédate en React (Vite o Next.js). Una versión en Vue o Svelte sirve como práctica extra, pero no se puede calificar.</div>
 
 ---
 

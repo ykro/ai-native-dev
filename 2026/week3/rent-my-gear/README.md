@@ -49,17 +49,17 @@ rent-my-gear/
 
 ### 1. Environment Variables
 
-Copy `.env.example` to `.env.local` and configure:
+Copy `.env.example` to `.env.local` and fill in what you use (empty values count as unset):
 
 ```bash
-# Google Cloud Storage
+# Image generation: an API key, or Vertex AI (see below)
+NANO_BANANA_API_KEY=your-api-key
+GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1
+
+# Google Cloud Storage (optional)
 GCS_BUCKET_NAME=your-bucket-name
 GCS_PROJECT_ID=your-project-id
 GOOGLE_APPLICATION_CREDENTIALS=.gcp/service-account.json
-
-# Nano Banana (Gemini) API
-NANO_BANANA_API_KEY=your-api-key
-GEMINI_IMAGE_MODEL=gemini-nano-banana-2.1
 
 # Unsplash (scripts only)
 UNSPLASH_ACCESS_KEY=your-unsplash-key
