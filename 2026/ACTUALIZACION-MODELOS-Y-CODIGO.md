@@ -12,7 +12,7 @@ Los 31 videos de la primera iteración de **AI Native Dev** siguen vigentes en f
 | **Modelo de texto y JSON** (`PawsMatch`, `TraveLens`, `TraderPulse`) | `gemini-2.0-flash` / `gemini-3-flash-preview` | `gemini-3.8-flash` (configurable vía `GEMINI_MODEL`) |
 | **Modelo de imágenes** (`Rent-My-Gear`) | `gemini-2.0-flash-exp` (retirado) | `gemini-nano-banana-2.1` (configurable vía `GEMINI_IMAGE_MODEL`) |
 | **Salida estructurada** (`PawsMatch`, `TraderPulse`) | Limpieza manual de bloques Markdown | `response_mime_type="application/json"` + `response_schema` con Pydantic |
-| **Entorno Docker y Node** (`TraderPulse`) | `node:18-alpine` / `node:20-alpine` | `node:22-alpine` compatible con Next.js 16 y Vitest 5 |
+| **Entorno Docker y Node** (`TraderPulse`) | `node:18-alpine` / `node:20-alpine` | `node:22-alpine`, que piden Next.js 16, Vite 8 y Vitest (4 en TraderPulse y Rent-My-Gear, 5 en PawsMatch) |
 | **Variables de entorno** | Sin plantilla en algunos proyectos | `.env.example` incluido en las 4 semanas y modo demo cuando falta API key |
 
 ---
@@ -34,8 +34,8 @@ En la Unidad 1 los videos mencionan la generación que existía al grabar el cur
 
 ### Regla práctica para no quedar atado a un modelo
 1. **Nunca fijes el nombre del modelo en cinco archivos distintos.** Léelo siempre desde una variable de entorno (`GEMINI_MODEL`, `GEMINI_IMAGE_MODEL`) con un valor por defecto claro.
-2. **Separa el *Engine* del *Harness*.** El modelo razona; tu repositorio, tus tests y tu `AGENTS.md` verifican. Si cambias de `Carbon` a `Neon`, de `Opus 5.5` a `Sol 6.2` o de `Hydrogen` a `gemini-3.8-flash`, tus pruebas deben seguir siendo el juez.
-3. **Usa el modelo adecuado para cada etapa:** modelos ligeros (`Hydrogen`, `gemini-3.8-flash`) dentro de la aplicación en producción; modelos de razonamiento (`Neon`, `Argon`, `Opus 5.5`, `Sol 6.2`) en tu entorno de desarrollo para planear, implementar y verificar.
+2. **Separa el *Engine* del *Harness*.** El modelo razona; tu repositorio, tus tests y tu `AGENTS.md` verifican. Si cambias de `Carbon` a `Neon`, de `Claude Opus 5.5` a `GPT-6.2 Sol` o de `Hydrogen` a `gemini-3.8-flash`, tus pruebas deben seguir siendo el juez.
+3. **Usa el modelo adecuado para cada etapa:** modelos ligeros (`Hydrogen`, `gemini-3.8-flash`) dentro de la aplicación en producción; modelos de razonamiento (`Neon`, `Argon`, `Claude Opus 5.5`, `GPT-6.2 Sol`) en tu entorno de desarrollo para planear, implementar y verificar.
 
 ---
 
@@ -48,8 +48,8 @@ python3 --version  # >= 3.12
 ```
 
 1. Copia el `.env.example` del proyecto que estés trabajando a `.env.local` (Next.js) o `.env` (Python/FastAPI).
-2. Si todavía no tienes una API key activa, `PawsMatch`, `TraveLens` (fallback mock) y `TraderPulse` (sentimiento simulado cuando falta `GEMINI_API_KEY`) arrancan y se pueden probar localmente sin gastar cuota.
+2. Si todavía no tienes una API key activa, los proyectos arrancan igual y se pueden probar sin gastar cuota: `PawsMatch` trae sus perfiles ya generados, `TraveLens` muestra destinos de ejemplo cuando falta la llave de Unsplash (el plan con IA queda vacío hasta que agregues `GEMINI_API_KEY`) y `TraderPulse` devuelve un sentimiento simulado.
 3. Antes de enviar tu repositorio al auto-grader del campus, corre siempre:
-   - `npm run build`
-   - `npm test` (o `npm run test:run`)
+   - `npm run lint` y `npm run build`
+   - `npm test` (en las 4 apps corre Vitest una vez; en PawsMatch pasa aunque todavía no tengas pruebas)
    - Revisa la guía práctica y checklist de tu unidad en `2026/week*/GUIA-PRACTICA-*.md`.
