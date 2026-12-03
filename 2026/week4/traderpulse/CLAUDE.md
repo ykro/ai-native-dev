@@ -125,7 +125,7 @@ CORS_ORIGINS=http://localhost:3000
 
 ### Frontend (Vercel or `.env.local`)
 ```
-NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 ```
 
 ## Tech Stack
