@@ -27,7 +27,7 @@ uv run main.py   # Generates pets.json, copy to app/src/data/
 ## Tech Stack
 
 - React 19 + TypeScript 6 (strict mode)
-- Vite 8 with HMR
+- Node 20.9+ (22 recommended), Vite 8 with HMR
 - Vitest 5 for unit tests
 - Tailwind CSS 4 (CSS-first config in `src/index.css` using `@theme` block)
 - Framer Motion for swipe animations and micro-interactions

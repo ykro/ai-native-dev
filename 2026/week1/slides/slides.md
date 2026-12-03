@@ -183,6 +183,14 @@ style: |
     background: #FAF9F6;
   }
 
+  /* Syntax highlight tokens: legibles sobre --code-bg */
+  pre code .hljs-string, pre code .hljs-regexp, pre code .hljs-addition { color: #FFB27A; }
+  pre code .hljs-comment, pre code .hljs-quote { color: #9AA3B2; }
+  pre code .hljs-keyword, pre code .hljs-selector-tag { color: #8CC8FF; }
+  pre code .hljs-number, pre code .hljs-literal, pre code .hljs-attr, pre code .hljs-operator, pre code .hljs-meta { color: #FFD479; }
+  pre code .hljs-variable, pre code .hljs-symbol, pre code .hljs-property, pre code .hljs-type { color: #79C0FF; }
+  pre code .hljs-title, pre code .hljs-built_in { color: #A5E6A0; }
+
   img {
     border-radius: 14px;
     box-shadow: 0 14px 34px rgba(20, 24, 32, 0.14);
@@ -521,8 +529,8 @@ The **Context Window** is the model's working memory (input + output). Choosing 
 | :--- | :--- | :--- |
 | **App · Fast / JSON** | **Gemini 3.8 Flash**, **Hydrogen** | Real-time apps, structured output, high volume |
 | **Native Image** | **Nano Banana 2.1** (`gemini-nano-banana-2.1`) | On-demand visual generation & editing |
-| **Daily Coding** | **Carbon**, **Sol 6.2** | Iterative SDLC, tool calling, ops & tests |
-| **Frontier Reasoning** | **Neon**, **Argon**, **Opus 5.5** | Multi-file architecture, deep debugging, audits |
+| **Daily Coding** | **Gemini 4 Carbon**, **GPT-6.2 Sol** | Iterative SDLC, tool calling, ops & tests |
+| **Frontier Reasoning** | **Gemini 4 Neon**, **Argon**, **Claude Opus 5.5** | Multi-file architecture, deep debugging, audits |
 
 <div class="update-box"><strong>UPDATE · Q4 2026:</strong> Los videos mencionan Gemini 3 Pro, Opus 4.5 y GPT-5.2. El principio sigue igual: usa modelos rápidos dentro de tu app y modelos de frontera en tu agente.</div>
 
@@ -534,6 +542,8 @@ The **Context Window** is the model's working memory (input + output). Choosing 
 ## The AI Native Toolchain
 
 ---
+
+<div class="update-badge">UPDATE</div>
 
 # Primary Tools
 
@@ -547,7 +557,11 @@ The **Context Window** is the model's working memory (input + output). Choosing 
 - **Strengths**: Tool usage, file manipulation, deep context integration, creating artifacts.
 - **Usage**: Execution, file creation, systematic modifications.
 
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> el «200k+» ya es viejo. <strong>Gemini 3.8 Flash</strong> trabaja con <strong>1M de tokens</strong> de contexto. Los <em>harnesses</em> actuales son Claude Code, Codex, Gemini CLI, Antigravity, OpenCode y Cursor.</div>
+
 ---
+
+<div class="update-badge">UPDATE</div>
 
 # Other Tools
 
@@ -560,6 +574,8 @@ The **Context Window** is the model's working memory (input + output). Choosing 
 - **Role**: Technical Utility.
 - **Strengths**: Direct API interaction, quick prototyping without IDE overhead.
 - **Usage**: Testing generated assets, lightweight scripting.
+
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> <strong>Gemini CLI</strong> y <strong>Codex</strong> cumplen un rol parecido al de OpenCode (terminal, sin IDE). Con Gemini 3.8 Flash el contexto llega a 1M de tokens.</div>
 
 ---
 
@@ -575,7 +591,7 @@ The "AI Native" developer is not defined by a single tool, but by their ability 
 
 *The workflow is flexible—adapt it to your immediate needs.*
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En Q4 2026 el ecosistema principal de <em>harnesses</em> incluye <strong>Claude Code</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong> y <strong>Codex</strong>. Separa siempre el <em>Engine</em> (modelo) del <em>Harness</em> (herramienta) y controla el repo con <code>AGENTS.md</code> y tests.</div>
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> En Q4 2026 el ecosistema principal de <em>harnesses</em> incluye <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity</strong>, <strong>OpenCode</strong> y <strong>Cursor</strong>. Separa siempre el <em>Engine</em> (modelo) del <em>Harness</em> (herramienta) y controla el repo con <code>AGENTS.md</code> y tests.</div>
 
 ---
 
@@ -764,7 +780,7 @@ It involves curating the "System Prompt", identifying necessary files, and manag
 > 2. Install lucide-react...
 > 3. Create a PetCard.tsx...
 > 4. Use useRef guards...
-> 6. Ensure the UI feels like a premium native app. Act on all necessary files...
+> 5. Ensure the UI feels like a premium native app. Act on all necessary files...
 
 ---
 
@@ -923,17 +939,17 @@ export const fetchRandomPetProfile = async (): Promise<PetProfile> => {
 - [ReAct: Synergizing Reasoning and Acting (Paper)](https://react-lm.github.io/) - The foundation of Agentic AI.
 - [Building LLM Applications for Production (Chip Huyen)](https://huyenchip.com/2023/04/11/llm-engineering.html)
 
-<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Guía maestra de SDKs y modelos recientes (Neon, Argon, Carbon, Hydrogen, Opus 5.5, Sol 6.2): <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/ACTUALIZACION-MODELOS-Y-CODIGO.md">ACTUALIZACION-MODELOS-Y-CODIGO.md</a>.</div>
+<div class="update-box"><strong>UPDATE · Q4 2026:</strong> Guía maestra de SDKs y modelos recientes (Gemini 4 Neon, Argon, Gemini 4 Carbon, Hydrogen, Claude Opus 5.5, GPT-6.2 Sol): <a href="https://github.com/ykro/ai-native-dev/blob/main/2026/ACTUALIZACION-MODELOS-Y-CODIGO.md">ACTUALIZACION-MODELOS-Y-CODIGO.md</a>.</div>
 
 ---
 
 # Resources
 
 **Deep Dive Articles**
-- [The AI-Native Developer: A manifest](https://www.swyx.io/ai-native-dev) - *Swyx.*
-- [What is Context Engineering? (Anthropic)](https://www.anthropic.com/context-engineering) - How to design better inputs.
+- [The Rise of the AI Engineer](https://latent.space/p/ai-engineer) - *Swyx.*
+- [Effective Context Engineering for AI Agents (Anthropic)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) - How to design better inputs.
 - [Tool Use & Function Calling Guide](https://platform.openai.com/docs/guides/function-calling) - Conceptual overview.
-- [The Rise of Agents (Sequoia)](https://www.sequoiacap.com/article/ai-agents/) - Business and tech landscape of agents.
+- [Generative AI's Act o1 (Sequoia)](https://www.sequoiacap.com/article/generative-ais-act-o1/) - Business and tech landscape of agents.
 
 **Tools**
 - [Anthropic Claude](https://www.anthropic.com/claude)

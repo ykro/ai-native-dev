@@ -12,10 +12,10 @@ cd 2026/week1/pawsmatch/app
 npm install
 npm run dev
 ```
-Para regenerar perfiles con IA (opcional):
+Necesitas Node 20.9+ (recomendado 22) y [`uv`](https://docs.astral.sh/uv/). Para regenerar perfiles con IA (opcional):
 ```bash
 cd 2026/week1/pawsmatch/asset-generation
-GEMINI_API_KEY=tu_clave python3 main.py
+GEMINI_API_KEY=tu_clave uv run main.py
 ```
 
 ## 3. Checklist antes de enviar al auto-grader
@@ -27,6 +27,6 @@ GEMINI_API_KEY=tu_clave python3 main.py
 - [ ] Si elegiste el reto en otro stack, asegúrate de mantener una interfaz clara y scripts estándar en `package.json`.
 
 ## 4. Práctica adicional recomendada
-1. Pide a tu agente (con `Neon`, `Carbon`, `Opus 5.5` o `Sol 6.2`) que agregue un filtro por energía o tamaño usando un contrato de tipos explícito en `src/types/pet.ts`.
+1. Pide a tu agente (con `Gemini 4 Neon`, `Gemini 4 Carbon`, `Claude Opus 5.5` o `GPT-6.2 Sol`) que agregue un filtro por energía o tamaño usando un contrato de tipos explícito en `src/types/pet.ts`.
 2. Exige que escriba pruebas unitarias en `vitest` **antes** de modificar `usePetStack.ts`.
-3. Corre `npm test` y verifica que no queden advertencias de TypeScript.
+3. Corre `npm test` (pasa aunque todavía no tengas pruebas) y `npm run build` para verificar que no queden errores de TypeScript.

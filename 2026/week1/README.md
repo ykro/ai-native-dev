@@ -5,14 +5,15 @@ Welcome to the first week of the **AI Native Dev** course. This week focuses on 
 ## Topics Covered
 
 *   **Terminology**: LLM Internals (Tokens, Context Window), Transformer Architecture, and Key Concepts (Hallucinations, Stochasticity).
-*   **Models**: Gemini 3 Pro, Claude Opus 4.5, GPT-5.2.
+*   **Models**: Gemini 3.8 Flash for apps; Gemini 4 Neon/Carbon, Claude Opus 5.5 and GPT-6.2 Sol for coding agents.
 *   **Prompt Engineering**: Moving from basic Zero-Shot to advanced ReAct loops and Chain-of-Thought.
 
 ## The AI Native Toolchain
 *   **Claude Code (Anthropic)**: The "Deep Thinker" for reasoning and architecture.
 *   **Antigravity (Google DeepMind)**: The "Agentic Engineer" for execution and file manipulation.
 *   **Cursor**: The "AI-Native IDE" for speed, polish, and vibe coding.
-*   **Gemini CLI**: Utility for quick prototyping and API testing.
+*   **Codex (OpenAI)**: Terminal agent for coding tasks and test runs.
+*   **Gemini CLI** and **OpenCode**: Terminal utilities for quick prototyping and API testing, without IDE overhead.
 
 ## Prompting Strategies
 We cover 9 specific phases of interaction with LLMs, moving from basic to advanced:

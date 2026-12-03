@@ -2,7 +2,7 @@
 
 We are building a web app called PawsMatch, that presents the picture of a dog and allows the user to either "Like"(to adopt) or "Pass".
 
-We are going to generate some assets. Use uv to initialize a new Python project inside a folder named asset-generation/. Install google-genai and create a script named main.py. This script must use gemini-3-flash-preview to generate a pets.json file containing 50 dog profiles (id, name, and a 3-line adoption-focused bio in spanish). Create an .env.example file(and add .env to .gitignore) and I will add the API key there. Create a README.md file documenting the project, the structure, the data generation process, and the stack used. Verify the existence of both files using terminal tools and run the script.
+We are going to generate some assets. Use uv to initialize a new Python project inside a folder named asset-generation/. Install google-genai and create a script named main.py. This script must use gemini-3.8-flash to generate a pets.json file containing 50 dog profiles (id, name, and a 3-line adoption-focused bio in spanish). Create an .env.example file(and add .env to .gitignore) and I will add the API key there. Create a README.md file documenting the project, the structure, the data generation process, and the stack used. Verify the existence of both files using terminal tools and run the script.
 
 ---
 
