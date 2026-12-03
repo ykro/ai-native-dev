@@ -7,7 +7,16 @@ import json
 
 settings = get_settings()
 
-client = genai.Client(api_key=settings.GEMINI_API_KEY) if settings.GEMINI_API_KEY else None
+if settings.GEMINI_API_KEY:
+    client = genai.Client(api_key=settings.GEMINI_API_KEY)
+elif settings.GOOGLE_GENAI_USE_VERTEXAI:
+    client = genai.Client(
+        vertexai=True,
+        project=settings.GOOGLE_CLOUD_PROJECT or None,
+        location=settings.GOOGLE_CLOUD_LOCATION,
+    )
+else:
+    client = None
 
 
 class SentimentAnalysis(BaseModel):

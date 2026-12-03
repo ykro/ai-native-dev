@@ -9,6 +9,10 @@ class Settings(BaseSettings):
     # External APIs
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.8-flash"
+    # Optional instead of GEMINI_API_KEY: Vertex AI with Application Default Credentials
+    GOOGLE_GENAI_USE_VERTEXAI: bool = False
+    GOOGLE_CLOUD_PROJECT: str = ""
+    GOOGLE_CLOUD_LOCATION: str = "global"
 
     # CORS (comma separated list of origins)
     CORS_ORIGINS: str = "http://localhost:3000"

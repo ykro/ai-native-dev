@@ -122,6 +122,7 @@ Next.js Frontend → FastAPI Backend → Yahoo Finance (yfinance)
 GEMINI_API_KEY=your-google-gemini-api-key
 CORS_ORIGINS=http://localhost:3000
 ```
+Without `GEMINI_API_KEY` you can use Vertex AI with your gcloud credentials: set `GOOGLE_GENAI_USE_VERTEXAI=true` and `GOOGLE_CLOUD_PROJECT` in `backend/.env`.
 
 ### Frontend (Vercel or `.env.local`)
 ```

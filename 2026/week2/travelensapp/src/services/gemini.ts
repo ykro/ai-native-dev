@@ -4,11 +4,17 @@ const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 
 function getClient(): GoogleGenAI {
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_GENAI_API_KEY;
-    if (!apiKey) {
-        console.error("Gemini Service: Missing GEMINI_API_KEY (or GOOGLE_GENAI_API_KEY)");
-        throw new Error("Missing Google API Key");
+    if (apiKey) return new GoogleGenAI({ apiKey });
+    // Optional: Vertex AI with your gcloud credentials (Application Default Credentials)
+    if (process.env.GOOGLE_GENAI_USE_VERTEXAI === "true") {
+        return new GoogleGenAI({
+            vertexai: true,
+            project: process.env.GOOGLE_CLOUD_PROJECT,
+            location: process.env.GOOGLE_CLOUD_LOCATION || "global",
+        });
     }
-    return new GoogleGenAI({ apiKey });
+    console.error("Gemini Service: Missing GEMINI_API_KEY (or GOOGLE_GENAI_API_KEY)");
+    throw new Error("Missing Google API Key");
 }
 
 export interface TravelPlan {

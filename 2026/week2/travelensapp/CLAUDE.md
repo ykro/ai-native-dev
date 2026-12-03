@@ -23,6 +23,8 @@ GEMINI_MODEL=gemini-3.8-flash   # optional, this is the default
 UNSPLASH_ACCESS_KEY=your_key_here   # optional, falls back to mock data
 ```
 
+Without `GEMINI_API_KEY` you can use Vertex AI with your gcloud credentials (`gcloud auth application-default login`): set `GOOGLE_GENAI_USE_VERTEXAI=true` and `GOOGLE_CLOUD_PROJECT` (`GOOGLE_CLOUD_LOCATION` defaults to `global`).
+
 ## Architecture Overview
 
 TraveLens is a Next.js 16 App Router application for AI-powered travel planning. It combines Unsplash imagery with Google Gemini-generated itineraries.
